@@ -7,13 +7,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071525">
 <meta name="description" content="ILS — inteligência de conectividade e inclusão digital: localização de pontos Wi-Fi mapeados, oportunidades públicas e diagnóstico preliminar.">
-<meta name="application-name" content="ILS 7.6.1 — Inteligência de Conectividade">
+<meta name="application-name" content="ILS 7.6.2 — Inteligência de Conectividade">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>ILS 7.6.1 — Inteligência de Conectividade</title>
+<title>ILS 7.6.2 — Inteligência de Conectividade</title>
 <link rel="canonical" href="https://ils.limavirtual.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -25,7 +25,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style id="ils-inline-styles">
-/* ILS 7.6.1: fontes do sistema, sem requisição externa (privacidade e offline). */
+/* ILS 7.6.2: fontes do sistema, sem requisição externa (privacidade e offline). */
 :root{--bg:#f3f6fb;--ink:#17263a;--muted:#718096;--nav:#071525;--blue:#2476df;--line:#e5ebf3;--panel:#fff;--green:#159b70;--shadow:0 12px 32px rgba(22,44,77,.06)}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',Arial,sans-serif;font-size:14px}.app-shell{min-height:100vh}.sidebar{width:250px;background:var(--nav);color:#dce7f5;position:fixed;inset:0 auto 0 0;padding:26px 17px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:9px;padding:0 6px 28px}.brand-logo{width:82px;height:58px;object-fit:contain;flex:0 0 82px;border-radius:7px}.brand-mark{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,#3ba4ff,#655ce8);display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;color:white;letter-spacing:-1px}.brand strong{display:block;font-size:15px}.brand small{display:block;color:#8196b1;margin-top:3px;font-size:11px}.sidebar nav{display:grid;gap:7px;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-gutter:stable;padding:0 4px 8px 0;align-content:start; scrollbar-width:thin;scrollbar-color:#48617f #0b1b30}.brand,.sidebar-bottom{flex-shrink:0}.sidebar{height:100vh;height:100dvh;overflow:hidden}.nav-item{border:0;background:transparent;color:#91a5bf;text-align:left;padding:12px 13px;border-radius:10px;font:500 13px 'DM Sans';cursor:pointer}.nav-item span{display:inline-block;width:27px;color:#9db6d4;font-size:17px}.nav-item:hover,.nav-item.active{background:#142b46;color:#fff}.nav-item.active{box-shadow:inset 3px 0 #45a4ff}.sidebar-bottom{margin-top:auto;padding:15px 10px;color:#9eb1c9;font-size:11px;display:grid;grid-template-columns:10px 1fr;gap:5px 8px}.sidebar-bottom small{grid-column:2;color:#7189a6}.status-dot{width:8px;height:8px;background:#35c58b;border-radius:50%;margin-top:3px}.main{margin-left:250px;padding:0 38px 28px;max-width:1600px}.topbar{height:102px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);margin-bottom:27px}.eyebrow{font-size:9px;letter-spacing:1.5px;font-weight:700;color:#8b9bb0}.topbar h1{font:600 25px 'Space Grotesk';margin:5px 0 0}.top-actions{display:flex;align-items:center;gap:12px}.pill,.tag{border-radius:30px;background:#edf3fb;color:#52708f;padding:7px 11px;font-size:11px;font-weight:600}.btn{border:0;border-radius:9px;padding:11px 15px;font:600 12px 'DM Sans';cursor:pointer;transition:.15s}.btn:hover{transform:translateY(-1px)}.btn-primary{background:var(--blue);color:white;box-shadow:0 5px 14px #2476df33}.btn-ghost{background:#fff;color:#52657d;border:1px solid var(--line)}.btn-outline{background:transparent;border:1px solid #9cb9db;color:white}.mobile-menu{display:none}.view{display:none}.view.active{display:block}.hero{min-height:275px;background:radial-gradient(circle at 75% 50%,#244c7b 0,#112b4a 33%,#0b1b30 70%);border-radius:18px;padding:35px 42px;color:#fff;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}.hero>div:first-child{max-width:540px;z-index:1}.eyebrow.light{color:#8dbce9}.hero h2{font:600 34px/1.1 'Space Grotesk';margin:13px 0}.hero h2 em{font-style:normal;color:#6db9ff}.hero p{color:#b5c9df;line-height:1.7;max-width:520px}.hero-actions{display:flex;gap:10px;margin-top:23px}.orbit-art{width:270px;height:220px;position:relative;flex:none;margin-right:50px}.planet{position:absolute;inset:65px 75px;display:grid;place-items:center;font-size:76px;filter:drop-shadow(0 0 24px #47aaff66)}.orbit{position:absolute;border:1px solid #6aa9e477;border-radius:50%;width:260px;height:105px;top:55px;left:0;transform:rotate(-28deg)}.orbit-b{transform:rotate(54deg);width:230px;left:15px;border-color:#86a9df66}.sat{position:absolute;color:#7cc8ff;font-size:20px;text-shadow:0 0 12px #7cc8ff}.sat-a{top:30px;right:30px}.sat-b{bottom:35px;left:18px}.notice{display:flex;gap:13px;align-items:flex-start;background:#fff8e9;border:1px solid #f4e6c5;border-radius:11px;padding:13px 16px;margin:18px 0 27px;color:#7a6844;font-size:12px;line-height:1.55}.notice strong{white-space:nowrap;color:#8c6a23}.section-head{display:flex;justify-content:space-between;align-items:center;margin:27px 0 16px}.section-head h2{font:600 21px 'Space Grotesk';margin:5px 0}.section-head p{margin:5px 0}.muted{color:var(--muted);font-size:11px}.metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.metric,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px;box-shadow:var(--shadow)}.metric{display:grid;gap:7px}.metric-icon{width:35px;height:35px;border-radius:10px;display:grid;place-items:center;font-size:18px}.blue{background:#e8f2ff;color:#287be2}.violet{background:#f0edff;color:#7764d9}.green{background:#e6f8f1;color:#159b70}.amber{background:#fff4df;color:#d18a19}.metric-label{font-size:11px;color:#7b8ba0}.metric strong{font:600 21px 'Space Grotesk'}.metric small{font-size:10px;color:#99a6b6}.two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:15px;margin-top:16px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.panel h3,.panel-head h3{font:600 15px 'Space Grotesk';margin:5px 0}.text-btn{border:0;background:none;color:var(--blue);font:600 11px 'DM Sans';cursor:pointer}.simple-list{display:grid}.simple-row{display:flex;justify-content:space-between;border-top:1px solid #eef1f6;padding:11px 0;font-size:12px}.simple-row small{color:#8797aa}.status-list>div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eef1f6;font-size:12px}.ok{color:#159b70}.pending{color:#b17b24}.micro{font-size:10px;color:#91a0b1;line-height:1.6}.empty{text-align:center;padding:25px;color:#9aa8b8;font-size:12px}.toolbar{display:flex;gap:10px;align-items:center;margin:18px 0}.toolbar input{max-width:340px}.toolbar .muted{margin-left:auto}input,select,textarea{width:100%;border:1px solid #dfe6ef;border-radius:8px;padding:11px 12px;font:12px 'DM Sans';color:var(--ink);background:white;outline:none}input:focus,select:focus,textarea:focus{border-color:#69a8ed;box-shadow:0 0 0 3px #2476df16}.toolbar select{width:210px}.table-wrap{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}th{background:#f8fafd;color:#8090a4;font-size:10px;text-transform:uppercase;letter-spacing:.7px}td,th{padding:14px 16px;border-bottom:1px solid #edf1f6}td:first-child{font-weight:600}.tag{display:inline-block;padding:5px 8px;font-size:9px}.tag-green{background:#e6f8f1;color:#16845f}.tag-warn{background:#fff4df;color:#a97821}.form-panel{max-width:850px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}.form-grid label{display:grid;gap:7px;color:#64768c;font-size:11px;font-weight:600}.form-grid .wide{grid-column:1/-1}.form-actions{display:flex;gap:10px;margin:18px 0}.result-box{background:#f6f9fd;border:1px dashed #cfdae8;border-radius:10px;padding:15px;color:#687d95;font-size:12px;line-height:1.6}.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.cards-grid .panel p{font-size:12px;color:#75869a;line-height:1.6}.cards-grid .panel a,.opportunity a,.prose a{color:#2676d8;font-size:11px;text-decoration:none;font-weight:600}.opportunity-list{display:grid;gap:12px;margin:17px 0}.opportunity{display:flex;gap:17px;padding:19px;background:white;border:1px solid var(--line);border-radius:13px}.opp-icon{width:42px;height:42px;background:#eef4fb;border-radius:12px;display:grid;place-items:center;font-size:21px;flex:none}.opp-body{flex:1}.opp-title{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.opp-title h3{font:600 15px 'Space Grotesk';margin:0}.opp-body p{font-size:12px;color:#74859a;line-height:1.6}.opp-meta{font-size:10px;color:#9aa7b6;margin-bottom:10px}.saved-list{margin-top:12px}.saved-item{border-top:1px solid var(--line);padding:10px 0;font-size:12px}.diag-list{display:grid;gap:9px;margin:18px 0}.diag-item{display:flex;justify-content:space-between;background:#fff;border:1px solid var(--line);padding:14px;border-radius:10px;font-size:12px}.diag-item b{color:#159b70}.diag-item .warn{color:#b17b24}.prose{max-width:900px;line-height:1.7;color:#66788d;font-size:13px}.prose h3{color:var(--ink);margin-top:24px}.prose blockquote{margin:10px 0;padding:12px 16px;border-left:3px solid #398de7;background:#f5f9ff;color:#425d7c}footer{border-top:1px solid var(--line);margin-top:38px;padding:17px 0;color:#96a4b5;font-size:10px;display:flex;justify-content:space-between}.toast{position:fixed;bottom:22px;right:22px;background:#10243c;color:#fff;padding:12px 16px;border-radius:9px;box-shadow:var(--shadow);font-size:12px;opacity:0;transform:translateY(8px);transition:.2s;pointer-events:none;z-index:10}.toast.show{opacity:1;transform:translateY(0)}
 @media(max-width:1050px){.main{padding:0 24px 25px}.metric-grid{grid-template-columns:repeat(2,1fr)}.orbit-art{margin-right:0;transform:scale(.8)}}@media(max-width:760px){.sidebar{height:100vh;height:100dvh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;transform:translateX(-100%);transition:.2s}.sidebar nav{flex:0 0 auto;min-height:auto;overflow:visible;scrollbar-gutter:auto;padding:0}.sidebar.open{transform:translateX(0)}.main{margin:0;padding:0 15px 20px}.topbar{height:82px;gap:10px}.topbar h1{font-size:20px}.mobile-menu{display:block;border:0;background:#fff;border-radius:8px;padding:9px}.top-actions .pill{display:none}.top-actions .btn{padding:9px;font-size:10px}.hero{padding:25px;min-height:290px}.hero h2{font-size:28px}.orbit-art{position:absolute;right:-105px;opacity:.4}.hero>div:first-child{max-width:100%}.hero-actions{flex-wrap:wrap}.section-head{align-items:flex-start;gap:10px}.metric-grid{gap:9px}.metric{padding:13px}.metric strong{font-size:17px}.two-col,.cards-grid{grid-template-columns:1fr}.toolbar{flex-wrap:wrap}.toolbar input,.toolbar select{max-width:none;width:100%}.toolbar .muted{margin-left:0}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}.form-actions{flex-wrap:wrap}.opportunity{padding:14px}footer{display:grid;gap:5px}.notice{display:block}.notice strong{display:block;margin-bottom:4px}}
@@ -102,14 +102,14 @@ footer a:hover{text-decoration:underline}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #6ab4ff;outline-offset:2px}
 .nav-item{min-height:42px}
 
-/* ILS 7.6.1 accessibility and analyzer refinements */
+/* ILS 7.6.2 accessibility and analyzer refinements */
 #wifiSignalResult{min-height:90px}
 .locator-result p strong{display:inline-block}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #287bd8;outline-offset:2px}
 
 
 
-/* ILS 7.6.1 business workspace */
+/* ILS 7.6.2 business workspace */
 .business-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}.business-stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px}.business-stat small{display:block;color:#8292a6;font-size:10px}.business-stat strong{display:block;font:600 23px 'Space Grotesk';margin:7px 0}.license-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.license-form label{display:grid;gap:6px;font-size:11px;color:#687b91}.license-form .wide{grid-column:1/-1}.license-table td{vertical-align:top}.license-status{display:inline-block;border-radius:20px;padding:4px 8px;font-size:10px;background:#edf3fb;color:#52708f}.license-status.active{background:#e6f8f1;color:#16845f}.license-status.expired{background:#fff0ed;color:#b64c3d}.business-note{padding:12px 14px;border:1px solid #f0dfb8;background:#fff9ec;border-radius:10px;color:#80672d;font-size:11px;line-height:1.6}.business-actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.legal-document{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:15px;background:#fff}.legal-document h4{color:var(--ink);margin:18px 0 6px}.legal-document p,.legal-document li{font-size:11px;line-height:1.65;color:#64768c}.license-table input,.license-table select{min-width:110px}
 @media(max-width:900px){.business-grid{grid-template-columns:1fr 1fr}.license-form{grid-template-columns:1fr}}
 @media(max-width:600px){.business-grid{grid-template-columns:1fr}.business-grid .business-stat{padding:13px}}
@@ -119,7 +119,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .public-wifi-filters label{display:grid;gap:6px;font-size:11px;color:#687b91}
 .public-wifi-map{height:310px;min-height:250px;border:1px solid var(--line);border-radius:12px;margin:12px 0;background:#eaf0f6;overflow:hidden}
 @media(max-width:760px){.public-wifi-filters{grid-template-columns:1fr}.public-wifi-map{height:280px}}
-/* ILS 7.6.1 — layout additions for Remote and Impact */
+/* ILS 7.6.2 — layout additions for Remote and Impact */
 .grid-2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:18px;align-items:start}
 .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
 .stats-grid .stat{background:#f4f7fb;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
@@ -136,7 +136,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:560px){#view-remote .form-grid,#view-impact .form-grid{grid-template-columns:1fr}.stats-grid{grid-template-columns:1fr 1fr}}
 
 
-/* ILS 7.6.1 consolidation — Wi-Fi locator integrated into the main navigation */
+/* ILS 7.6.2 consolidation — Wi-Fi locator integrated into the main navigation */
 #view-locator .section-heading{max-width:900px;margin:0 0 18px}
 #view-locator .section-heading h2{font:600 22px 'Space Grotesk';color:var(--ink);margin:6px 0}
 #view-locator .section-heading p{color:var(--muted);line-height:1.65;margin:6px 0}
@@ -147,7 +147,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #view-locator .results-list{max-height:none}
 @media(max-width:760px){#view-locator .public-wifi-map{height:235px;min-height:200px}}
 
-/* ILS 7.6.1 SD-WAN module */
+/* ILS 7.6.2 SD-WAN module */
 #view-sdwan .metric{display:block;font:700 25px 'Space Grotesk',Arial,sans-serif;margin:8px 0;color:var(--ink,#17324d)}
 #view-sdwan .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
 #view-sdwan .form-grid label,#view-sdwan>div>label{display:grid;gap:6px;font-size:12px;font-weight:600;color:var(--ink,#17324d)}
@@ -201,7 +201,7 @@ img,svg,canvas{max-width:100%}
  .metric strong{overflow-wrap:anywhere}
 }
 
-/* ILS 7.6.1: menu estável, catálogo visual e foco em acessibilidade */
+/* ILS 7.6.2: menu estável, catálogo visual e foco em acessibilidade */
 html{scroll-behavior:auto}
 .view{scroll-margin-top:12px}
 .menu-backdrop{display:none}
@@ -233,9 +233,9 @@ html{scroll-behavior:auto}
 @media(max-width:380px){.satellite-card-grid{grid-template-columns:1fr}}
 
 </style>
-<meta name="ils-build" content="7.6.1-lote5-comercial-logo">
+<meta name="ils-build" content="7.6.2-lote5-comercial-logo">
 <style id="ils-lote2">
-/* ILS 7.6.1 — Lote 2: foco de produto e legibilidade */
+/* ILS 7.6.2 — Lote 2: foco de produto e legibilidade */
 body{font-size:15px}
 .micro{font-size:12px;line-height:1.65}
 .muted{font-size:13px}
@@ -272,7 +272,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 
-<style>/* ILS 7.6.1: legibilidade mínima */.micro{font-size:12px!important}.eyebrow{font-size:10.5px!important}.nav-search-empty{color:#9db6d4;font-size:12px;padding:10px 12px;line-height:1.5}</style>
+<style>/* ILS 7.6.2: legibilidade mínima */.micro{font-size:12px!important}.eyebrow{font-size:10.5px!important}.nav-search-empty{color:#9db6d4;font-size:12px;padding:10px 12px;line-height:1.5}</style>
 <style>
 #executiveReport{line-height:1.65}
 #executiveReport h2{margin:4px 0}
@@ -290,7 +290,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 <body>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">ILS</span><span class="brand-copy"><strong>ILS 7.6.1</strong><small>Inteligência de conectividade</small></span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">ILS</span><span class="brand-copy"><strong>ILS 7.6.2</strong><small>Inteligência de conectividade</small></span></div>
     <div class="mode-switch" role="group" aria-label="Modo de uso">
       <button type="button" class="mode-btn" data-mode="internet">Preciso de Internet</button>
       <button type="button" class="mode-btn" data-mode="diagnosticar">Diagnosticar</button>
@@ -328,14 +328,14 @@ input,select,textarea{font-size:14px;min-height:44px}
       <button class="nav-item" data-view="about" data-mode="sistema"><span>ⓘ</span> Sobre e fontes</button>
       <button class="nav-item" data-view="legal" data-mode="sistema"><span>§</span> Termos e privacidade</button>
     </nav>
-    <div class="sidebar-bottom"><span class="status-dot"></span><span id="network-label">Verificando conexão…</span><small>ILS 7.6.1 · connectivity intelligence</small></div>
+    <div class="sidebar-bottom"><span class="status-dot"></span><span id="network-label">Verificando conexão…</span><small>ILS 7.6.2 · connectivity intelligence</small></div>
   </aside>
   <div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div>
   <main class="main">
-    <header class="topbar"><button class="mobile-menu" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">☰</button><div><span class="eyebrow">INTELIGÊNCIA DE CONECTIVIDADE E INCLUSÃO DIGITAL · ILS 7.6.1</span><h1 id="page-title">Visão geral</h1></div><div class="top-actions"><span class="pill" id="clock">--:--:--</span><button class="btn btn-ghost" id="refreshBtn">↻ Atualizar dados</button></div></header>
+    <header class="topbar"><button class="mobile-menu" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">☰</button><div><span class="eyebrow">INTELIGÊNCIA DE CONECTIVIDADE E INCLUSÃO DIGITAL · ILS 7.6.2</span><h1 id="page-title">Visão geral</h1></div><div class="top-actions"><span class="pill" id="clock">--:--:--</span><button class="btn btn-ghost" id="refreshBtn">↻ Atualizar dados</button></div></header>
     <section class="view active" id="view-overview">
       <div class="hero">
-        <div><span class="eyebrow light">ILS 7.6.1 · INTELIGÊNCIA DE CONECTIVIDADE</span><h2>Investigar. Identificar.<br><em>Conectar.</em></h2><p>Encontre acesso autorizado, teste sua conexão e entenda as opções satelitais — sem promessa de Internet grátis por satélite.</p><div class="hero-actions"><button class="btn btn-primary" data-goto="locator">Encontrar Wi-Fi perto de mim <span>→</span></button><button class="btn btn-outline" data-goto="access">Programas de acesso gratuito</button></div></div>
+        <div><span class="eyebrow light">ILS 7.6.2 · INTELIGÊNCIA DE CONECTIVIDADE</span><h2>Investigar. Identificar.<br><em>Conectar.</em></h2><p>Encontre acesso autorizado, teste sua conexão e entenda as opções satelitais — sem promessa de Internet grátis por satélite.</p><div class="hero-actions"><button class="btn btn-primary" data-goto="locator">Encontrar Wi-Fi perto de mim <span>→</span></button><button class="btn btn-outline" data-goto="access">Programas de acesso gratuito</button></div></div>
         <div class="orbit-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="planet">🌐</div><div class="sat sat-a">✦</div><div class="sat sat-b">✦</div></div>
       </div>
       <div class="task-grid" aria-label="O que você quer fazer?">
@@ -454,15 +454,15 @@ input,select,textarea{font-size:14px;min-height:44px}
  <div class="field-actions"><button type="button" class="btn btn-ghost" id="measureExport">Exportar histórico JSON</button></div>
 </div>
 <div class="panel form-panel" id="ils-rf-analyzer">
- <div class="section-head"><div><span class="eyebrow">RECEPTOR SDR · SOMENTE RECEPÇÃO</span><h3>ILS RF Spectrum Analyzer</h3><p class="muted">Analise o espectro capturado por receptor RTL-SDR compatível conectado ao computador ou host que executa a ponte local.</p></div><span class="tag tag-warn" id="rfStatus">SDR não verificado</span></div>
+ <div class="section-head"><div><span class="eyebrow">RECEPTOR SDR · SOMENTE RECEPÇÃO</span><h3>ILS RF Spectrum Analyzer</h3><p class="muted">Analise o espectro capturado por receptor RTL-SDR compatível conectado ao computador ou host que executa a ponte local.</p></div><span class="tag tag-warn" id="rfStatus">Receptor não conectado (opcional)</span></div>
  <div class="form-grid">
   <label>Frequência inicial (MHz)<input id="rfStart" type="number" min="24" max="1766" step="0.1" value="88"></label>
   <label>Frequência final (MHz)<input id="rfStop" type="number" min="24" max="1766" step="0.1" value="108"></label>
   <label>Resolução / passo (kHz)<select id="rfStep"><option value="25">25 kHz</option><option value="50" selected>50 kHz</option><option value="100">100 kHz</option><option value="250">250 kHz</option></select></label>
   <label>Ganho do receptor<select id="rfGain"><option value="auto">Automático</option><option value="0">0 dB</option><option value="10">10 dB</option><option value="20">20 dB</option><option value="30">30 dB</option><option value="40">40 dB</option></select></label>
  </div>
- <div class="form-actions"><button class="btn btn-primary" id="rfCheck">Verificar receptor</button><button class="btn btn-ghost" id="rfScan">Analisar espectro</button><button class="btn btn-ghost" id="rfStopScan">Parar</button></div>
- <div id="rfSummary" class="result-box" role="status" aria-live="polite">Aguardando conexão com a ponte SDR local. O analisador não inventa valores: sem hardware e serviço compatíveis, não haverá espectro medido.</div>
+ <div class="form-actions"><button class="btn btn-primary" id="rfCheck">Verificar receptor</button><button class="btn btn-ghost" id="rfScan">Analisar espectro</button><button class="btn btn-ghost" id="rfStopScan">Parar</button><button class="btn btn-ghost" id="rfDemo">Ver demonstração do espectro</button></div>
+ <div id="rfSummary" class="result-box" role="status" aria-live="polite">Receptor não conectado. Esta função é opcional e exige receptor RTL-SDR e ponte local instalados num computador; no celular, sem esse hardware, ela fica indisponível — isso não é defeito do ILS. Para conhecer a tela, use “Ver demonstração do espectro” (dados simulados, rotulados). O analisador não inventa valores: sem hardware e serviço compatíveis, não haverá espectro medido.</div>
  <div class="panel" style="margin-top:14px"><canvas id="rfSpectrum" height="220" style="width:100%;max-width:100%" aria-label="Gráfico do espectro recebido"></canvas><div class="micro" id="rfChartCaption">Sem amostras. O eixo vertical será potência relativa dB relativo reportada pelo receptor.</div></div>
  <p class="micro">A implementação inicial utiliza o utilitário <code>rtl_power</code> do projeto RTL-SDR. A potência é apresentada em dB relativo (relativa), não em dBm calibrado. Não transmite, não decodifica conteúdo privado e não substitui instrumento certificado. Respeite a legislação e as regras de uso do espectro.</p>
 </div>
@@ -765,16 +765,16 @@ input,select,textarea{font-size:14px;min-height:44px}
 <section class="view" id="view-about">
       <div class="section-head"><div><span class="eyebrow">DOCUMENTAÇÃO</span><h2>Sobre o ILS</h2></div></div>
       <div class="panel prose"><h3>Objetivo original</h3><blockquote>“Desenvolver um gerador de Internet gratuita, através de sinal livre de satélite.”</blockquote><p>O ILS investiga a viabilidade dessa ideia por meio de dados orbitais, documentação de radiofrequência e identificação de alternativas de conectividade gratuita e autorizada. O software não gera sinal de satélite nem desbloqueia redes privadas.</p><h3>Fontes técnicas</h3><ul><li><a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak — dados orbitais</a></li><li><a href="https://www.gov.br/anatel/pt-br" target="_blank" rel="noopener">Anatel — regulamentação e satélites</a></li><li><a href="https://www.gov.br/mcom/pt-br" target="_blank" rel="noopener">Ministério das Comunicações — programas de conectividade</a></li><li><a href="https://www.n2yo.com/" target="_blank" rel="noopener">N2YO — referência complementar de rastreamento</a></li></ul><h3>Privacidade e armazenamento</h3><p>Os dados do ILS ficam no armazenamento local deste navegador e não são enviados a servidor próprio. Serviços externos recebem somente o necessário para cada função: OpenStreetMap/Overpass recebe uma coordenada arredondada (grade de cerca de 300 m) na busca de Wi-Fi mapeado; o mapa recebe os blocos da área exibida; CelesTrak recebe o pedido de dados orbitais; Google/Cloudflare recebem as sondas de latência; o Observatório consulta agregados no Supabase; e o Google Maps só recebe o destino se você abrir “Como chegar”. Como em qualquer site, esses serviços veem o endereço IP da conexão. Use “Dados e backup” para exportar ou apagar tudo.</p><h3>Suporte e atualizações</h3>
-<p>Versão instalada: <strong>ILS 7.6.1</strong>. Quando uma nova versão for publicada no mesmo endereço, o ILS avisa nesta tela e oferece atualizar sem apagar seus dados locais. Antes de atualizar, exporte um backup em “Dados e backup”.</p>
+<p>Versão instalada: <strong>ILS 7.6.2</strong>. Quando uma nova versão for publicada no mesmo endereço, o ILS avisa nesta tela e oferece atualizar sem apagar seus dados locais. Antes de atualizar, exporte um backup em “Dados e backup”.</p>
 <div class="field-actions">
  <button type="button" class="btn btn-primary" id="checkUpdate">Verificar atualização</button>
  <button type="button" class="btn btn-ghost" id="supportReport">Exportar relatório de suporte</button>
- <a class="btn btn-ghost" href="mailto:onsite.limavirtual@gmail.com?subject=Suporte%20ILS%207.6.1">Falar com o suporte</a>
+ <a class="btn btn-ghost" href="mailto:onsite.limavirtual@gmail.com?subject=Suporte%20ILS%207.6.2">Falar com o suporte</a>
 </div>
 <p class="micro">O relatório de suporte contém versão, navegador, modo de uso, quantidade de registros locais e últimos erros técnicos. Não contém conteúdo dos seus casos, coordenadas, senhas ou tokens. Confira o arquivo antes de enviar.</p>
 <h3>Histórico de versões</h3>
 <ul>
-<li><strong>7.6.1</strong> — integração com o No Network Cause: pacote de evidência JSON 1.0 (exportar caso/medições/verificações e importar diagnóstico do provedor).</li>
+<li><strong>7.6.2</strong> — integração com o No Network Cause: pacote de evidência JSON 1.0 (exportar caso/medições/verificações e importar diagnóstico do provedor).</li>
 <li><strong>7.5.0</strong> — relatório executivo defensável consolidado, com metodologia, limitações e integridade SHA-256.</li>
 <li><strong>7.4.1</strong> — correções da auditoria do site: busca com sinônimos, Open Graph, rota inexistente com aviso e legibilidade.</li>
 <li><strong>7.4.0</strong> — pacote comercial: termos/privacidade revisados, suporte, aviso de atualização e Observatório defensivo.</li>
@@ -787,7 +787,7 @@ input,select,textarea{font-size:14px;min-height:44px}
     </section>
     
 <section class="view" id="view-business">
-  <div class="section-head"><div><span class="eyebrow">ILS 7.6.1 · OPERAÇÃO E MONETIZAÇÃO</span><h2>Negócios e licenças</h2><p class="muted">Gestão local demonstrativa do modelo de licenciamento de uso.</p></div><span class="tag tag-green">Licença de uso · não venda</span></div>
+  <div class="section-head"><div><span class="eyebrow">ILS 7.6.2 · OPERAÇÃO E MONETIZAÇÃO</span><h2>Negócios e licenças</h2><p class="muted">Gestão local demonstrativa do modelo de licenciamento de uso.</p></div><span class="tag tag-green">Licença de uso · não venda</span></div>
   <div class="business-note"><strong>Modo de demonstração:</strong> os registros abaixo ficam somente neste navegador. Não existe autenticação administrativa, cobrança, validação criptográfica, sincronização ou emissão fiscal nesta versão. Não utilize este painel como mecanismo seguro de controle de licenças pagas.</div>
   <div class="business-grid">
     <div class="business-stat"><small>Licenças cadastradas neste dispositivo</small><strong id="bizTotal">0</strong><span class="micro">Registros locais</span></div>
@@ -989,7 +989,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 </section>
 
 <section class="view" id="view-legal">
-  <div class="section-head"><div><span class="eyebrow">INFORMAÇÕES LEGAIS · ILS 7.6.1</span><h2>Termos de uso e Política de Privacidade</h2><p class="muted">Versão 1.1 dos termos, vigente desde 21/12/2026. Minuta operacional: revisão jurídica e preenchimento dos dados fiscais reais são necessários antes da oferta comercial.</p></div></div>
+  <div class="section-head"><div><span class="eyebrow">INFORMAÇÕES LEGAIS · ILS 7.6.2</span><h2>Termos de uso e Política de Privacidade</h2><p class="muted">Versão 1.1 dos termos, vigente desde 21/12/2026. Minuta operacional: revisão jurídica e preenchimento dos dados fiscais reais são necessários antes da oferta comercial.</p></div></div>
   <div class="panel prose legal-panel">
     <h3>Identificação e propriedade intelectual</h3>
     <p><strong>ILS — Inteligência de Conectividade</strong><br><strong>Responsável indicado nesta fase:</strong> Nailson Lima · Pessoa Física<br><strong>Contato:</strong> <a href="mailto:onsite.limavirtual@gmail.com">onsite.limavirtual@gmail.com</a><br><strong>Direitos autorais:</strong> © 2026 Nailson Lima. Todos os direitos reservados.</p>
@@ -1034,7 +1034,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 #view-observatory table{width:100%;border-collapse:collapse;min-width:650px}
 #view-observatory th,#view-observatory td{padding:10px;border-bottom:1px solid var(--border,#dce3ec);text-align:left}
 </style>
-<div class="section-head"><div><span class="eyebrow">ILS 7.6.1 · INTELIGÊNCIA NACIONAL</span><h2>Observatório Nacional de Conectividade</h2><p class="muted">Indicadores públicos agregados do backend compartilhado Painel Lima Virtual.</p></div><div class="form-actions"><button class="btn btn-primary" id="obsRefresh" type="button">↻ Atualizar dados</button><button class="btn btn-ghost" id="obsExport" type="button">Exportar CSV agregado</button></div></div>
+<div class="section-head"><div><span class="eyebrow">ILS 7.6.2 · INTELIGÊNCIA NACIONAL</span><h2>Observatório Nacional de Conectividade</h2><p class="muted">Indicadores públicos agregados do backend compartilhado Painel Lima Virtual.</p></div><div class="form-actions"><button class="btn btn-primary" id="obsRefresh" type="button">↻ Atualizar dados</button><button class="btn btn-ghost" id="obsExport" type="button">Exportar CSV agregado</button></div></div>
 <div class="notice"><strong>Privacidade e transparência</strong><span>Este painel consulta exclusivamente uma função pública de agregação. Não recebe identificadores de usuários, coordenadas individuais, registros brutos ou localidades abaixo do limite mínimo de cinco participantes distintos por grupo. Os dados disponíveis podem estar vazios até que haja amostra suficiente.</span></div>
 <div id="obsApiStatus" class="result-box" role="status" aria-live="polite">Aguardando consulta ao backend compartilhado…</div>
 <div class="obs-controls"><label>Período<select id="obsFilterPeriod"><option value="all">Todo o histórico agregado</option><option value="1">Últimas 24 horas</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select></label></div>
@@ -1046,7 +1046,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 <div class="panel" style="margin-top:14px"><h3>Limites da evidência</h3><p>O backend atualmente publica somente grupos com pelo menos cinco participantes distintos. Os dados existentes podem não alcançar esse limiar; nesse caso, a resposta vazia é comportamento esperado de proteção de privacidade, e não falha de conexão. Latência agregada não equivale a ping ICMP nem a teste de velocidade. UF, tipo de rede e categoria dependem do preenchimento válido na origem.</p></div>
 </section>
 <footer>
-  <span>© 2026 Nailson Lima · ILS 7.6.1 · Todos os direitos reservados.</span>
+  <span>© 2026 Nailson Lima · ILS 7.6.2 · Todos os direitos reservados.</span>
   <span><a href="#/legal" data-goto="legal">Termos de uso e Política de Privacidade</a> · <a href="mailto:onsite.limavirtual@gmail.com">onsite.limavirtual@gmail.com</a></span>
 </footer>
   
@@ -1073,7 +1073,7 @@ const satelliteLibraryReady = (async () => {
       }
       window.satellite = mod;
       window.ILS_ORBITAL_DIAGNOSTIC = {
-        status: "ready", version: "7.6.1", provider: url,
+        status: "ready", version: "7.6.2", provider: url,
         loadedAt: new Date().toISOString()
       };
       return mod;
@@ -1088,7 +1088,7 @@ const satelliteLibraryReady = (async () => {
     ? "A página foi aberta como arquivo local (file/content://). O navegador pode bloquear módulos ESM externos. Publique/abra o ILS por HTTPS (GitHub Pages) ou localhost e tente novamente."
     : "Não foi possível carregar satellite.js 7.2.0 pelo provedor fixado. Verifique rede, DNS, bloqueador de conteúdo e política CORS.";
   window.ILS_ORBITAL_DIAGNOSTIC = {
-    status: "error", version: "7.6.1", protocol: location.protocol,
+    status: "error", version: "7.6.2", protocol: location.protocol,
     origin: location.origin, message, failures, checkedAt: new Date().toISOString()
   };
   console.error("Diagnóstico de carregamento orbital:", window.ILS_ORBITAL_DIAGNOSTIC);
@@ -1303,12 +1303,12 @@ $("#testNetworkQuality")?.addEventListener("click",testBasicLatency);
  $s("ilsSignalCsv")?.addEventListener("click",()=>{if(!samples.length){$s("ilsSignalStatus").textContent="Execute um teste antes de exportar.";return;}
   const rows=[["sonda","data_hora_UTC","latencia_ms","resultado"],...samples.map((x,i)=>[i+1,x.at,x.ms??"",x.ms===null?(x.error||"falha"):"ok"])];
   const csv="\uFEFF"+rows.map(r=>r.map(csvCell).join(";")).join("\r\n");
-  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ILS_Signal_Intelligence_7.6.1.csv";a.click();URL.revokeObjectURL(url);
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ILS_Signal_Intelligence_7.6.2.csv";a.click();URL.revokeObjectURL(url);
  });
  window.addEventListener("resize",draw);render();
 })();
 
-// ILS 7.6.1 — Lote 4: vazão controlada, histórico comparável, varredura Wi-Fi Android e pareamento SDR.
+// ILS 7.6.2 — Lote 4: vazão controlada, histórico comparável, varredura Wi-Fi Android e pareamento SDR.
 const ILS_MEASURES_KEY="ils-measurements-v1";
 function ilsBridgeHeaders(){
  const headers={Accept:"application/json"};
@@ -1348,7 +1348,7 @@ function renderMeasureHistory(){
  }).join("");
 }
 document.getElementById("measureExport")?.addEventListener("click",()=>{
- downloadFile("ils-medicoes-7.6.1.json",JSON.stringify({application:"ILS",version:"7.6.1",schema:"ils.measurement.v1",exportedAt:new Date().toISOString(),measurements:ilsMeasures()},null,2),"application/json");
+ downloadFile("ils-medicoes-7.6.2.json",JSON.stringify({application:"ILS",version:"7.6.2",schema:"ils.measurement.v1",exportedAt:new Date().toISOString(),measurements:ilsMeasures()},null,2),"application/json");
 });
 let throughputAbort=null;
 async function measureThroughput(){
@@ -1444,7 +1444,7 @@ async function scanWifiNetworks(){
 document.getElementById("scanWifiNetworks")?.addEventListener("click",scanWifiNetworks);
 document.getElementById("wifiScanExport")?.addEventListener("click",()=>{
  if(!lastWifiScan)return;
- downloadFile("ils-varredura-wifi-7.6.1.json",JSON.stringify({application:"ILS",version:"7.6.1",note:"BSSID mascarado; leitura local do aparelho.",...lastWifiScan},null,2),"application/json");
+ downloadFile("ils-varredura-wifi-7.6.2.json",JSON.stringify({application:"ILS",version:"7.6.2",note:"BSSID mascarado; leitura local do aparelho.",...lastWifiScan},null,2),"application/json");
 });
 
 function tick(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString("pt-BR");}tick();setInterval(tick,1000);
@@ -1572,9 +1572,8 @@ async function testLocalSdrBridge(){
   if(mode&&mode!=="receive-only")result.innerHTML+="<p class='micro'>Atenção: o modo informado não é receive-only. Verifique a configuração antes de continuar.</p>";
   toast("Ponte local respondeu.");
  }catch(error){
-  let message=error.name==="AbortError"?"Tempo limite: a ponte não respondeu em 4,5 segundos.":error.message==="Failed to fetch"?"Falha de conexão. A ponte pode não estar instalada/em execução, ou o navegador pode ter bloqueado CORS/conteúdo misto.":"Não foi possível consultar a ponte: "+error.message;
-  result.textContent=message+" A ponte é opcional e não acompanha o PWA. Se você não instalou o serviço local, este resultado é esperado; o restante do ILS continua disponível. Se instalou, confirme se está ativo na mesma máquina, na porta configurada, e se permite a origem do ILS via CORS.";
-  if(error.name!=="AbortError" && error.message!=="Failed to fetch") console.warn("ILS SDR bridge diagnostic:", error);
+  console.warn("ILS SDR bridge diagnostic:",error);let message=error.name==="AbortError"?"Nenhum receptor respondeu: a ponte local não atendeu.":"Nenhum receptor encontrado neste aparelho.";
+  result.textContent=message+" Esta função precisa de receptor RTL-SDR e ponte local instalados num computador; no celular, sem esse hardware, o resultado esperado é este e o restante do ILS continua disponível. Se você instalou a ponte, confirme se ela está ativa na mesma máquina e na porta configurada.";
   toast("Ponte SDR indisponível; funções web preservadas.");
  }finally{clearTimeout(timer);button.disabled=false;button.textContent=old;}
 }
@@ -1608,7 +1607,7 @@ function normalizeRfPayload(data){
  return clean;
 }
 async function checkRfBridge(){
- const status=$("#rfSummary"),tag=$("#rfStatus"),btn=$("#rfCheck");btn.disabled=true;btn.textContent="Verificando…";status.textContent="Consultando /health na ponte local…";
+ const status=$("#rfSummary"),tag=$("#rfStatus"),btn=$("#rfCheck");btn.disabled=true;btn.textContent="Verificando…";status.textContent="Procurando receptor SDR na ponte local…";
  try{
   const u=localBridgeUrl($("#sdrHealthPath").value.trim()||"/health"),r=await fetch(u.href,{cache:"no-store",headers:ilsBridgeHeaders(),signal:AbortSignal.timeout(4500)});
   if(!r.ok)throw Error("HTTP "+r.status);
@@ -1617,7 +1616,7 @@ async function checkRfBridge(){
   tag.textContent="Serviço SDR pronto";tag.className="tag tag-green";
   status.textContent="Serviço local respondeu. "+(data.device||"RTL-SDR")+". O hardware físico será confirmado somente quando uma varredura real for executada.";
   toast("Ponte SDR respondeu ao teste.");
- }catch(e){tag.textContent="SDR não verificado";tag.className="tag tag-warn";status.textContent=(e.name==="TimeoutError"?"Tempo limite. ":"Falha no teste da ponte. ")+e.message+" Confirme se o serviço está instalado, ativo e com CORS permitido para o site.";toast("Não foi possível validar a ponte SDR.");}
+ }catch(e){console.warn("ILS SDR bridge diagnostic:",e);tag.textContent="Receptor não conectado (opcional)";tag.className="tag tag-warn";status.textContent="Nenhum receptor SDR encontrado. Esta função precisa de receptor RTL-SDR e ponte local instalados num computador; no celular, sem esse hardware, ela fica indisponível — isso não é defeito do ILS. Use “Ver demonstração do espectro” para conhecer a tela.";toast("Receptor SDR não conectado (opcional).");}
  finally{btn.disabled=false;btn.textContent="Verificar receptor"}
 }
 async function scanRfSpectrum(){
@@ -1641,9 +1640,22 @@ async function scanRfSpectrum(){
   $("#rfStatus").textContent="Amostras recebidas";$("#rfStatus").className="tag tag-green";
  }catch(e){
   if(e.name==="AbortError")$("#rfSummary").textContent="Análise interrompida pelo operador.";
-  else{$("#rfSummary").textContent="Não foi possível obter o espectro: "+e.message+" · O endpoint /spectrum precisa estar implementado na ponte RTL-SDR local.";$("#rfStatus").textContent="Sem medição";$("#rfStatus").className="tag tag-warn";}
+  else{console.warn("ILS SDR bridge diagnostic:",e);$("#rfSummary").textContent="Não foi possível obter o espectro: nenhum receptor SDR respondeu. A análise real exige receptor RTL-SDR e ponte local ativos num computador. Para conhecer a tela, use “Ver demonstração do espectro” (dados simulados, rotulados).";$("#rfStatus").textContent="Receptor não conectado (opcional)";$("#rfStatus").className="tag tag-warn";}
  }finally{rfAbortController=null;btn.disabled=false;btn.textContent="Analisar espectro"}
 }
+function showRfDemo(){
+ const start=Number($("#rfStart").value)||88,stop=Number($("#rfStop").value)||108;
+ const lo=Math.min(start,stop),hi=Math.max(start,stop),n=160,freq=[],power=[];
+ for(let i=0;i<n;i++){const f=lo+(hi-lo)*i/(n-1);freq.push(f);
+  let p=-72+4*Math.sin(i/9)+2*Math.sin(i/3.7);
+  [0.22,0.47,0.68,0.86].forEach((c,k)=>{const d=(i/(n-1)-c)*n;p+= (26-k*4)*Math.exp(-(d*d)/18);});
+  power.push(p);}
+ drawRfSpectrum(freq,power);
+ $("#rfSummary").textContent="Demonstração local — dados simulados, não é medição. Nenhum receptor foi consultado e nada foi salvo como evidência.";
+ $("#rfChartCaption").textContent="Demonstração local — dados simulados, não é medição. O gráfico real só aparece com receptor RTL-SDR e ponte local ativos.";
+ $("#rfStatus").textContent="Demonstração local (simulado)";$("#rfStatus").className="tag tag-warn";
+}
+$("#rfDemo")?.addEventListener("click",showRfDemo);
 $("#rfCheck")?.addEventListener("click",checkRfBridge);
 $("#rfScan")?.addEventListener("click",scanRfSpectrum);
 $("#rfStopScan")?.addEventListener("click",()=>{if(rfAbortController){rfAbortController.abort();rfAbortController=null;}$("#rfSummary").textContent="Solicitação de análise cancelada.";});
@@ -1696,7 +1708,7 @@ function updateOrbitMap(){
 $("#refreshMap")?.addEventListener("click",updateOrbitMap);
 $("#mapSatSelect")?.addEventListener("change",updateOrbitMap);
 $("#mapRate")?.addEventListener("change",e=>{if(state.mapTimer)clearInterval(state.mapTimer);state.mapTimer=null;const n=Number(e.target.value);if(n>0)state.mapTimer=setInterval(updateOrbitMap,n*1000);});
-/* ILS 7.6.1: listener duplicado removido; testLocalSdrBridge é o único fluxo de teste. */
+/* ILS 7.6.2: listener duplicado removido; testLocalSdrBridge é o único fluxo de teste. */
 $("#clearSdr")?.addEventListener("click",()=>$("#sdr-result").textContent="Nenhuma consulta realizada.");
 
 
@@ -1744,17 +1756,17 @@ function downloadFile(name,content,type){
  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 $("#exportJson")?.addEventListener("click",()=>{
- const saved=readProject(),payload={product:"ILS",version:"7.6.1",generatedAt:new Date().toISOString(),savedProject:saved,localOpportunities:state.opportunities,limitations:["Relatório não comprova cobertura nem acesso gratuito","Dados fornecidos pelo usuário não foram verificados externamente","Nenhum teste físico satelital é executado pelo relatório"]};
- downloadFile("ils-relatorio-7.6.1.json",JSON.stringify(payload,null,2),"application/json");
+ const saved=readProject(),payload={product:"ILS",version:"7.6.2",generatedAt:new Date().toISOString(),savedProject:saved,localOpportunities:state.opportunities,limitations:["Relatório não comprova cobertura nem acesso gratuito","Dados fornecidos pelo usuário não foram verificados externamente","Nenhum teste físico satelital é executado pelo relatório"]};
+ downloadFile("ils-relatorio-7.6.2.json",JSON.stringify(payload,null,2),"application/json");
 });
 $("#exportCsv")?.addEventListener("click",()=>{
  const saved=readProject();if(!saved){toast("Salve primeiro uma avaliação de viabilidade.");return;}
  const r=evaluateProject(saved.project),rows=[["Requisito","Situação","Detalhe"],...r.checks.map(c=>[c.label,c.ok?"Confirmado":c.block?"Bloqueio":"Pendente",c.detail])];
  const csv=rows.map(row=>row.map(csvCell).join(";")).join("\r\n");
- downloadFile("ils-checklist-7.6.1.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
+ downloadFile("ils-checklist-7.6.2.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
 });
 $("#showValidation")?.addEventListener("click",()=>{
- $("#validation-report").innerHTML=`<h3>Quadro de validação ILS 7.6.1</h3><table class="report-table"><tbody>
+ $("#validation-report").innerHTML=`<h3>Quadro de validação ILS 7.6.2</h3><table class="report-table"><tbody>
  <tr><td>Interface PWA e navegação</td><td>Implementada; validar em hospedagem</td></tr>
  <tr><td>Catálogo OMM JSON CelesTrak</td><td>Consulta externa; teste ao vivo pendente</td></tr>
  <tr><td>Mapa e propagação orbital</td><td>Estimativa implementada; comparação independente pendente</td></tr>
@@ -1773,7 +1785,7 @@ if(priorProject?.project){
 }
 
 
-const ILS_VERSION="7.6.1";
+const ILS_VERSION="7.6.2";
 const ILS_BACKUP_VERSION=2;
 function ilsLocalKeys(){const keys=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^ils/i.test(k))keys.push(k);}}catch(_){}return keys.sort();}
 function localBackupPayload(){
@@ -1901,7 +1913,7 @@ $("#runDiag").addEventListener("click",async()=>{
  box.innerHTML=items.map(([n,s,d])=>`<div class="diag-item"><span><strong>${esc(n)}</strong><br><small class="muted">${esc(d)}</small></span><b class="${s==="warn"?"warn":""}">${s==="ok"?"Verificado":"Pendente"}</b></div>`).join("");
 });
 loadOpps();
-// ILS 7.6.1 — log local de erros técnicos (sem conteúdo do usuário) para suporte.
+// ILS 7.6.2 — log local de erros técnicos (sem conteúdo do usuário) para suporte.
 (function(){
  const KEY="ils-error-log-v1";
  function log(message,source){
@@ -1914,7 +1926,7 @@ loadOpps();
  window.addEventListener("error",e=>log(e.message,e.filename?e.filename+":"+(e.lineno||""):""));
  window.addEventListener("unhandledrejection",e=>log(e.reason?.message||e.reason,"promise"));
 })();
-// ILS 7.6.1 — política de atualização: avisa e só recarrega com o toque do usuário.
+// ILS 7.6.2 — política de atualização: avisa e só recarrega com o toque do usuário.
 let ilsSwRegistration=null,ilsReloading=false;
 function showUpdateBanner(worker){
  if(document.getElementById("ilsUpdateBanner"))return;
@@ -1948,8 +1960,8 @@ document.getElementById("supportReport")?.addEventListener("click",()=>{
  let counts={},errors=[];
  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^ils/i.test(k))counts[k]=(localStorage.getItem(k)||"").length;}}catch(_){}
  try{errors=JSON.parse(localStorage.getItem("ils-error-log-v1")||"[]");}catch(_){}
- downloadFile("ils-relatorio-suporte-7.6.1.json",JSON.stringify({
-  application:"ILS",version:"7.6.1",generatedAt:new Date().toISOString(),
+ downloadFile("ils-relatorio-suporte-7.6.2.json",JSON.stringify({
+  application:"ILS",version:"7.6.2",generatedAt:new Date().toISOString(),
   note:"Sem conteúdo de casos, coordenadas, senhas ou tokens. Confira antes de enviar.",
   userAgent:navigator.userAgent,language:navigator.language,online:navigator.onLine,
   mode:(()=>{try{return localStorage.getItem("ils-mode-v1")}catch{return null}})(),
@@ -1961,7 +1973,7 @@ document.getElementById("supportReport")?.addEventListener("click",()=>{
 
 // O localizador público oficial desta versão é o módulo OSM/Overpass abaixo.
 
-// ILS 7.6.1 — registros locais de necessidades de conectividade.
+// ILS 7.6.2 — registros locais de necessidades de conectividade.
 const CASE_KEY="ils-v4-connectivity-cases";
 let currentCaseAnalysis=null;
 function readCases(){try{const v=JSON.parse(localStorage.getItem(CASE_KEY)||"[]");return Array.isArray(v)?v:[]}catch{return[]}}
@@ -2018,7 +2030,7 @@ document.getElementById("caseClear")?.addEventListener("click",()=>{
 document.getElementById("caseRefresh")?.addEventListener("click",renderCases);
 document.getElementById("caseExport")?.addEventListener("click",()=>{
  const items=readCases();if(!items.length){toast("Não há registros para exportar.");return;}
- downloadFile("ils-relatorios-conectividade-7.6.1.json",JSON.stringify({application:"ILS",version:"7.6.1",exportedAt:new Date().toISOString(),records:items.map(c=>({case:c,analysis:analyzeCase(c)})),limitations:["Informações declaradas pelo usuário não foram verificadas","Não há confirmação automática de cobertura ou elegibilidade","Relatório é triagem preliminar e não substitui avaliação técnica"]},null,2),"application/json");
+ downloadFile("ils-relatorios-conectividade-7.6.2.json",JSON.stringify({application:"ILS",version:"7.6.2",exportedAt:new Date().toISOString(),records:items.map(c=>({case:c,analysis:analyzeCase(c)})),limitations:["Informações declaradas pelo usuário não foram verificadas","Não há confirmação automática de cobertura ou elegibilidade","Relatório é triagem preliminar e não substitui avaliação técnica"]},null,2),"application/json");
 });
 document.getElementById("casePrint")?.addEventListener("click",()=>{
  const items=readCases();if(!items.length){toast("Não há registros para imprimir.");return;}
@@ -2034,7 +2046,7 @@ document.getElementById("caseList")?.addEventListener("click",e=>{
 });
 
 
-/* ILS 7.6.1 — lawful public Wi-Fi discovery.
+/* ILS 7.6.2 — lawful public Wi-Fi discovery.
    Queries only mapped public/community hotspot records. It does not scan RF,
    connect to networks, collect credentials, or bypass captive portals. */
 async function queryOverpassResilient(query, statusEl){
@@ -2194,7 +2206,7 @@ function renderPublicWifiResults(){
   setTimeout(()=>publicWifiMap.invalidateSize(),150);
  }
 }
-// ILS 7.6.1 — validação centralizada de coordenadas geográficas.
+// ILS 7.6.2 — validação centralizada de coordenadas geográficas.
 function validLocatorCoords(lat, lon){
  return Number.isFinite(lat) && Number.isFinite(lon) && lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180;
 }
@@ -2285,7 +2297,7 @@ document.addEventListener('click',e=>{
  refreshWifiFieldExportBtn();renderPublicWifiResults();
 });
 document.getElementById('wifiFieldExport')?.addEventListener('click',()=>{
- downloadFile('ils-verificacoes-campo-wifi-7.6.1.json',JSON.stringify({application:'ILS',version:'7.6.1',exportedAt:new Date().toISOString(),note:'Verificações locais do usuário; não publicadas no OpenStreetMap.',checks:wifiFieldChecks()},null,2),'application/json');
+ downloadFile('ils-verificacoes-campo-wifi-7.6.2.json',JSON.stringify({application:'ILS',version:'7.6.2',exportedAt:new Date().toISOString(),note:'Verificações locais do usuário; não publicadas no OpenStreetMap.',checks:wifiFieldChecks()},null,2),'application/json');
 });
 refreshWifiLastBtn();refreshWifiFieldExportBtn();
 ['publicWifiType','publicWifiAccess','publicWifiSort'].forEach(id=>document.getElementById(id)?.addEventListener('change',renderPublicWifiResults));
@@ -2302,7 +2314,7 @@ document.getElementById("usePublicWifiLocation")?.addEventListener("click",()=>{
 });
 
 
-/* ILS 7.6.1 — local license register. Demonstration only; not a secure entitlement system. */
+/* ILS 7.6.2 — local license register. Demonstration only; not a secure entitlement system. */
 const ILS_LICENSE_KEY="ils50-local-license-register";
 function readIlsLicenses(){try{const v=JSON.parse(localStorage.getItem(ILS_LICENSE_KEY)||"[]");return Array.isArray(v)?v:[]}catch{return[]}}
 function saveIlsLicenses(rows){try{localStorage.setItem(ILS_LICENSE_KEY,JSON.stringify(rows));return true}catch(e){toast("Não foi possível salvar neste navegador.");return false}}
@@ -2314,10 +2326,10 @@ document.getElementById("licPlan")?.addEventListener("change",e=>{const v={Livre
 document.getElementById("licenseForm")?.addEventListener("submit",e=>{e.preventDefault();const row={id:"lic-"+Date.now(),name:document.getElementById("licName").value.trim(),email:document.getElementById("licEmail").value.trim(),plan:document.getElementById("licPlan").value,value:Number(document.getElementById("licValue").value||0),start:licStart.value,end:licEnd.value,notes:document.getElementById("licNotes").value.trim(),createdAt:new Date().toISOString()};if(!row.name||!row.email||!row.start||!row.end||row.end<row.start){toast("Confira os dados e o período da licença.");return}const rows=readIlsLicenses();rows.push(row);if(saveIlsLicenses(rows)){e.target.reset();const d=new Date();licStart.value=d.toISOString().slice(0,10);d.setDate(d.getDate()+30);licEnd.value=d.toISOString().slice(0,10);document.getElementById("licValue").value="9.90";renderIlsLicenses();toast("Registro local criado. Pagamento não foi verificado.")}});
 document.getElementById("licenseRows")?.addEventListener("click",e=>{const b=e.target.closest("[data-lic-delete]");if(!b)return;if(confirm("Excluir este registro local?")){saveIlsLicenses(readIlsLicenses().filter(x=>x.id!==b.dataset.licDelete));renderIlsLicenses()}});
 document.getElementById("refreshLicenses")?.addEventListener("click",renderIlsLicenses);
-document.getElementById("exportLicenses")?.addEventListener("click",()=>{const rows=readIlsLicenses();downloadFile("ils-registro-local-licencas-7.6.1.json",JSON.stringify({application:"ILS 7.6.1",exportedAt:new Date().toISOString(),mode:"local-demonstration-only",paymentVerified:false,licenses:rows},null,2),"application/json")});
+document.getElementById("exportLicenses")?.addEventListener("click",()=>{const rows=readIlsLicenses();downloadFile("ils-registro-local-licencas-7.6.2.json",JSON.stringify({application:"ILS 7.6.2",exportedAt:new Date().toISOString(),mode:"local-demonstration-only",paymentVerified:false,licenses:rows},null,2),"application/json")});
 document.getElementById("printLicenses")?.addEventListener("click",()=>{renderIlsLicenses();window.print()});
 
-/* ILS 7.6.1 — módulos Remote e Impact: registros locais transparentes, sem alegação de validação automática. */
+/* ILS 7.6.2 — módulos Remote e Impact: registros locais transparentes, sem alegação de validação automática. */
 (()=>{
  const $=id=>document.getElementById(id);
  const read=(key)=>{try{const v=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(v)?v:[]}catch{return[]}};
@@ -2345,7 +2357,7 @@ document.getElementById("printLicenses")?.addEventListener("click",()=>{renderIl
   $("remoteResult").innerHTML='<h4>'+safe(r.level)+'</h4><ul>'+rec.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul><p><strong>Próxima etapa:</strong> visita técnica, medições georreferenciadas, confirmação de fornecedores e estimativa de custo.</p><p class="micro">Resultado preliminar baseado nos dados informados; não é previsão de cobertura nem projeto executivo.</p>';
   const rows=read(REMOTE);rows.push(r);if(write(REMOTE,rows)){renderRemote();toast("Diagnóstico salvo neste dispositivo.");}
  });
- $("remoteExport")?.addEventListener("click",()=>downloadFile("ils-diagnosticos-remotos-7.6.1.json",JSON.stringify({exportedAt:new Date().toISOString(),records:read(REMOTE)},null,2),"application/json"));
+ $("remoteExport")?.addEventListener("click",()=>downloadFile("ils-diagnosticos-remotos-7.6.2.json",JSON.stringify({exportedAt:new Date().toISOString(),records:read(REMOTE)},null,2),"application/json"));
  function renderImpact(){
   const rows=read(IMPACT),verified=rows.filter(r=>r.verified==="yes"),people=verified.reduce((a,r)=>a+r.people,0);
   if($("impactCount"))$("impactCount").textContent=rows.length;
@@ -2365,13 +2377,13 @@ document.getElementById("printLicenses")?.addEventListener("click",()=>{renderIl
  $("impactExport")?.addEventListener("click",()=>{
   const rows=read(IMPACT),cols=["name","action","beforeDate","afterDate","downBefore","downAfter","upBefore","upAfter","pingBefore","pingAfter","people","verified","evidence"];
   const csv=[cols.join(";"),...rows.map(r=>cols.map(k=>csvCell(r[k])).join(";"))].join("\n");
-  downloadFile("ils-impacto-7.6.1.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
+  downloadFile("ils-impacto-7.6.2.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
  });
  renderRemote();renderImpact();
 })();
 </script>
 <script>
-/* ILS 7.6.1 — SD-WAN Intelligence.
+/* ILS 7.6.2 — SD-WAN Intelligence.
    Local assessment only. No router control, failover or live probing is claimed. */
 (()=>{
  const KEY="ils62-sdwan-links-v1";
@@ -2508,7 +2520,7 @@ document.getElementById("printLicenses")?.addEventListener("click",()=>{renderIl
  $("sdwanTermuxImport")?.addEventListener("click",async()=>{const file=$("sdwanTermuxFile")?.files?.[0];if(!file){$("sdwanTermuxStatus").textContent="Selecione o JSONL anterior.";return;}try{const raw=await file.text();let parsed;try{const j=JSON.parse(raw);parsed=Array.isArray(j)?j:(Array.isArray(j.records)?j.records:[j]);}catch{parsed=raw.split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line));}const valid=parsed.filter(r=>r&&r.timestamp&&(r.path||r.network)&&((Array.isArray(r.tcp_probes)&&Array.isArray(r.https_probes))||Array.isArray(r.probes)||r.path?.wifi));if(!valid.length)throw new Error("Nenhum registro de telemetria reconhecido.");const old=JSON.parse(localStorage.getItem(TERMUX_KEY)||"[]"),map=new Map(old.concat(valid).map(r=>[String(r.timestamp),r]));localStorage.setItem(TERMUX_KEY,JSON.stringify([...map.values()].sort((a,b)=>String(a.timestamp).localeCompare(String(b.timestamp))).slice(-2000)));renderTermux();renderIQC();$("sdwanTermuxStatus").textContent="Importação concluída: "+valid.length+" registros. Histórico preservado localmente.";}catch(e){$("sdwanTermuxStatus").textContent="Falha na importação: "+e.message;}});
  const initial=nativeSnapshot();renderAccess(initial||undefined);renderTermux();renderIQC();
 
-// ILS 7.6.1 — classificação de conectividade baseada em evidências disponíveis.
+// ILS 7.6.2 — classificação de conectividade baseada em evidências disponíveis.
 function classifyIlsConnectivity(record){
  const probes=[...(record.tcp_probes||[]),...(record.https_probes||[]),...(record.probes||[])];
  const completed=probes.filter(p=>["reachable","up","ok","request_completed_opaque"].includes(String(p.status||"").toLowerCase())).length;
@@ -2542,19 +2554,19 @@ function siRender(){const el=document.getElementById("si-result");if(!el)return;
 function siRead(){try{const x=JSON.parse(localStorage.getItem(SI_KEY)||"[]");return Array.isArray(x)?x:[];}catch{return[];}}
 document.getElementById("si-analyze")?.addEventListener("click",siRender);
 document.getElementById("si-save")?.addEventListener("click",()=>{const a=siRender();if(!a)return;const rows=siRead();rows.push(a);try{localStorage.setItem(SI_KEY,JSON.stringify(rows.slice(-500)));toast("Avaliação satelital salva neste dispositivo.");}catch(e){toast("Não foi possível salvar: armazenamento cheio.");}});
-document.getElementById("si-export")?.addEventListener("click",()=>{const rows=siRead();const blob=new Blob([JSON.stringify({application:"ILS",module:"Satellite Intelligence",version:"7.6.1",exportedAt:new Date().toISOString(),records:rows},null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="ils-satellite-intelligence.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
+document.getElementById("si-export")?.addEventListener("click",()=>{const rows=siRead();const blob=new Blob([JSON.stringify({application:"ILS",module:"Satellite Intelligence",version:"7.6.2",exportedAt:new Date().toISOString(),records:rows},null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="ils-satellite-intelligence.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
 
-// ILS 7.6.1 — registro local e limitado de erros para auditoria; não envia dados à rede.
+// ILS 7.6.2 — registro local e limitado de erros para auditoria; não envia dados à rede.
 (function ilsLocalErrorAudit(){
  const KEY='ils-local-error-audit-v1';
- function record(entry){try{const rows=JSON.parse(localStorage.getItem(KEY)||'[]');rows.push({...entry,at:new Date().toISOString(),page:location.pathname,version:'7.6.1'});localStorage.setItem(KEY,JSON.stringify(rows.slice(-40)));}catch(_){/* armazenamento indisponível: não interromper a aplicação */}}
+ function record(entry){try{const rows=JSON.parse(localStorage.getItem(KEY)||'[]');rows.push({...entry,at:new Date().toISOString(),page:location.pathname,version:'7.6.2'});localStorage.setItem(KEY,JSON.stringify(rows.slice(-40)));}catch(_){/* armazenamento indisponível: não interromper a aplicação */}}
  window.addEventListener('error',e=>record({type:'error',message:String(e.message||'Erro JavaScript'),source:String(e.filename||''),line:Number(e.lineno||0),column:Number(e.colno||0)}));
  window.addEventListener('unhandledrejection',e=>record({type:'unhandledrejection',message:String(e.reason?.message||e.reason||'Promise rejeitada')}));
  window.ILS_getLocalErrorAudit=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}};
  window.ILS_clearLocalErrorAudit=()=>{try{localStorage.removeItem(KEY);return true}catch{return false}};
 })();
 
-// ILS 7.6.1 — detecção transparente do ambiente e das capacidades reais.
+// ILS 7.6.2 — detecção transparente do ambiente e das capacidades reais.
 function ilsCapabilitySnapshot(){
  const ua=navigator.userAgent||"";
  const isAndroid=/Android/i.test(ua), isIOS=/iPhone|iPad|iPod/i.test(ua);
@@ -2608,7 +2620,7 @@ renderIlsCapabilities();
 })();
 
 
-// ILS 7.6.1 — integração somente com RPC agregado e protegido.
+// ILS 7.6.2 — integração somente com RPC agregado e protegido.
 (() => {
   const OBS_URL = "https://piagfpnjiwpngbikkkfp.supabase.co";
   const OBS_PUBLIC_KEY = "sb_publishable_G7GV4Yox1KkbjZtjnYxFAQ_kzo9V05a";
@@ -2703,7 +2715,7 @@ renderIlsCapabilities();
 </script>
 
 <script>
-/* ILS 7.6.1: relatório executivo defensável */
+/* ILS 7.6.2: relatório executivo defensável */
 (function(){
  const META_KEY="ils-report-meta-v1";
  const fields={org:"repOrg",owner:"repOwner",area:"repArea",period:"repPeriod",objective:"repObjective"};
@@ -2735,7 +2747,7 @@ renderIlsCapabilities();
  function fmtDate(v){const d=new Date(v);return isNaN(d)?"—":d.toLocaleString("pt-BR");}
  async function build(){
   const m=meta(),data=collect(),generatedAt=new Date().toISOString();
-  const payload={product:"ILS — Inteligência de Conectividade",version:"7.6.1",generatedAt,identification:m,data,
+  const payload={product:"ILS — Inteligência de Conectividade",version:"7.6.2",generatedAt,identification:m,data,
    limitations:[
     "Dados declarados pelo responsável não foram verificados por fonte externa, salvo onde indicado como medição ou verificação de campo.",
     "Pontos Wi-Fi mapeados são registros públicos do OpenStreetMap e podem estar desatualizados; a confirmação em campo é a evidência válida.",
@@ -2764,12 +2776,12 @@ renderIlsCapabilities();
   const checkRows=data.checks.map(c=>["Registro OSM "+c.id,c.status==="confirmado"?"Confirmado em campo":"Problema relatado",fmtDate(c.at),c.note||""]);
   const obsRows=(data.observatory?.rows||[]).slice(0,20).map(r=>[r.event_day||r.day||"—",r.uf||"—",r.network_type||"—",r.event_count??"—",r.contributor_count??"—"]);
   box.innerHTML=`
-   <span class="eyebrow">ILS 7.6.1 · INTELIGÊNCIA DE CONECTIVIDADE</span>
+   <span class="eyebrow">ILS 7.6.2 · INTELIGÊNCIA DE CONECTIVIDADE</span>
    <h2>Relatório executivo de conectividade</h2>
    <p><strong>Organização:</strong> ${esc(m.org||"Não informada")} · <strong>Responsável:</strong> ${esc(m.owner||"Não informado")}<br>
    <strong>Abrangência:</strong> ${esc(m.area||"Não informada")} · <strong>Período:</strong> ${esc(m.period||"Não informado")}<br>
    <strong>Objetivo:</strong> ${esc(m.objective||"Não informado")}<br>
-   <strong>Gerado em:</strong> ${esc(fmtDate(generatedAt))} · <strong>Versão do ILS:</strong> 7.6.1</p>
+   <strong>Gerado em:</strong> ${esc(fmtDate(generatedAt))} · <strong>Versão do ILS:</strong> 7.6.2</p>
    <h3>Resumo</h3>
    <p>${data.cases.length} caso(s) de conectividade registrado(s), ${data.measures.length} medição(ões) salva(s), ${data.checks.length} verificação(ões) de campo (${confirmed} confirmação(ões) e ${reported} relato(s) de problema) e ${data.observatory?.rows?.length||0} grupo(s) agregado(s) do Observatório em cache local.</p>
    <h3>Metodologia</h3>
@@ -2798,14 +2810,14 @@ renderIlsCapabilities();
  });
  document.getElementById("repExport")?.addEventListener("click",async()=>{
   if(!lastPackage)await render();
-  downloadFile("ils-relatorio-executivo-7.6.1.json",JSON.stringify(lastPackage,null,2),"application/json");
+  downloadFile("ils-relatorio-executivo-7.6.2.json",JSON.stringify(lastPackage,null,2),"application/json");
  });
  loadMeta();
 })();
 </script>
 
 <script>
-/* ILS 7.6.1 — Lote 1 integração ILS ↔ No Network Cause: pacote de evidência 1.0 */
+/* ILS 7.6.2 — Lote 1 integração ILS ↔ No Network Cause: pacote de evidência 1.0 */
 (function(){
 "use strict";
 // Validação do pacote de evidência ILS ↔ NNC (schema 1.0) — tudo-ou-nada.
@@ -2924,7 +2936,7 @@ function buildPackage(c){
  const diag=diagnoses()[c.id];
  const pkg={schema:"ils-nnc-evidence",schema_version:"1.0",
   package_id:(crypto&&crypto.randomUUID)?crypto.randomUUID():"pkg-"+Date.now(),
-  created_at:new Date().toISOString(),origin:{system:"ils",version:"7.6.1"},
+  created_at:new Date().toISOString(),origin:{system:"ils",version:"7.6.2"},
   case:{case_id:String(c.id),title:String(c.name||"Caso sem título").slice(0,200),organization:"",status:"open",opened_at:c.createdAt||new Date().toISOString(),location},
   measurements,field_checks,
   diagnosis:diag?diag.diagnosis:null,
