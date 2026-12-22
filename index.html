@@ -1043,7 +1043,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 <script>
 const satelliteLibraryReady = (async () => {
   const candidates = [
-    "https://cdn.jsdelivr.net/npm/satellite.js@7.5.0/+esm"
+    "https://cdn.jsdelivr.net/npm/satellite.js@7.2.0/+esm"
   ];
   const failures = [];
   for (const url of candidates) {
@@ -1069,7 +1069,7 @@ const satelliteLibraryReady = (async () => {
                   location.origin === "null";
   const message = isLocal
     ? "A página foi aberta como arquivo local (file/content://). O navegador pode bloquear módulos ESM externos. Publique/abra o ILS por HTTPS (GitHub Pages) ou localhost e tente novamente."
-    : "Não foi possível carregar satellite.js 7.5.0 pelo provedor fixado. Verifique rede, DNS, bloqueador de conteúdo e política CORS.";
+    : "Não foi possível carregar satellite.js 7.2.0 pelo provedor fixado. Verifique rede, DNS, bloqueador de conteúdo e política CORS.";
   window.ILS_ORBITAL_DIAGNOSTIC = {
     status: "error", version: "7.5.0", protocol: location.protocol,
     origin: location.origin, message, failures, checkedAt: new Date().toISOString()
@@ -1435,7 +1435,7 @@ function ommEpochDate(o){const d=new Date(o?.EPOCH||o?.epoch||"");return Number.
 function ommNorad(o){return String(o?.NORAD_CAT_ID??o?.NORAD_CAT_ID??o?.OBJECT_ID??o?.objectId??"").trim();}
 function normalizeOMM(rows){
  if(!Array.isArray(rows))throw Error("A fonte não retornou uma lista OMM JSON.");
- if(!window.satellite||typeof satellite.json2satrec!=="function")throw Error("satellite.js 7.5.0 ou json2satrec indisponível.");
+ if(!window.satellite||typeof satellite.json2satrec!=="function")throw Error("satellite.js 7.2.0 ou json2satrec indisponível.");
  const out=[];
  for(const raw of rows){
   try{
@@ -1853,7 +1853,7 @@ $("#runDiag").addEventListener("click",async()=>{
  const box=$("#diag-results");
  box.innerHTML='<div class="empty">Executando verificações…</div>';
  let orbitalLibrary="warn",libraryDetail="satellite.js ainda não está disponível";
- try{await satelliteLibraryReady;orbitalLibrary="ok";libraryDetail="satellite.js 7.5.0 carregada; json2satrec e propagação SGP4 disponíveis";}
+ try{await satelliteLibraryReady;orbitalLibrary="ok";libraryDetail="satellite.js 7.2.0 carregada; json2satrec e propagação SGP4 disponíveis";}
  catch(e){libraryDetail=window.ILS_ORBITAL_DIAGNOSTIC?.message||e.message||libraryDetail;}
  let reach="warn",detail="Não testado";
  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),5000);await fetch("https://www.google.com/generate_204",{mode:"no-cors",signal:c.signal,cache:"no-store"});clearTimeout(t);reach="ok";detail="Requisição de teste iniciada; resposta opaca do navegador";}
