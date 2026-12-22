@@ -7,13 +7,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071525">
 <meta name="description" content="ILS — inteligência de conectividade e inclusão digital: localização de pontos Wi-Fi mapeados, oportunidades públicas e diagnóstico preliminar.">
-<meta name="application-name" content="ILS 7.9.1 — Inteligência de Conectividade">
+<meta name="application-name" content="ILS 7.9.2 — Inteligência de Conectividade">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>ILS 7.9.1 — Inteligência de Conectividade</title>
+<title>ILS 7.9.2 — Inteligência de Conectividade</title>
 <link rel="canonical" href="https://ils.limavirtual.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -89,11 +89,7 @@ footer a:hover{text-decoration:underline}
 .analysis-chip{background:#f4f7fb;border:1px solid var(--line);border-radius:9px;padding:12px}
 .analysis-chip strong{display:block;font:600 14px 'Space Grotesk';margin-top:5px}
 @media(max-width:760px){.analysis-grid{grid-template-columns:1fr}}
-@media print{
- body{background:#fff!important}.sidebar,.topbar,footer,.form-actions,.case-actions,.notice{display:none!important}
- .main{margin:0!important;padding:0!important}.view{display:none!important}#view-intelligence{display:block!important}
- .intelligence-panel{display:none!important}.case-card{break-inside:avoid;box-shadow:none}
-}
+/* Impressão: regras consolidadas no bloco ILS 7.9.2 ao fim do <head>. */
 
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px 24px;min-height:78px;min-width:0}
 .brand-symbol{display:none}
@@ -233,7 +229,7 @@ html{scroll-behavior:auto}
 @media(max-width:380px){.satellite-card-grid{grid-template-columns:1fr}}
 
 </style>
-<meta name="ils-build" content="7.9.1-antes-depois-distintos">
+<meta name="ils-build" content="7.9.2-impressao-pdf">
 <style id="ils-lote2">
 /* ILS 7.6.4 — Lote 2: foco de produto e legibilidade */
 body{font-size:15px}
@@ -280,11 +276,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 #executiveReport th,#executiveReport td{border:1px solid #dfe6ef;padding:8px;text-align:left;vertical-align:top}
 #executiveReport th{background:#f3f6fb}
 #executiveReport .rep-hash{font-family:monospace;font-size:11px;word-break:break-all;background:#f6f9fd;border:1px dashed #cfdae8;border-radius:8px;padding:10px}
-@media print{
- body.ils-print-report *{visibility:hidden}
- body.ils-print-report #executiveReport,body.ils-print-report #executiveReport *{visibility:visible}
- body.ils-print-report #executiveReport{position:absolute;inset:0;margin:0;border:0;box-shadow:none}
-}
+/* Impressão do relatório: ver bloco ILS 7.9.2 ao fim do <head> (visibility não vence display:none de ancestral). */
 </style>
 <style>/* ILS 7.8.0 — Lote 2: experiência sem fricção */
 .journey-panel{margin:18px 0}
@@ -316,11 +308,50 @@ input,select,textarea{font-size:14px;min-height:44px}
 .sync-actions .btn{min-height:52px;font-size:14px;padding:14px 18px;flex:1 1 170px}
 @media print{#telemetryPanel,#syncPanel{display:none!important}}
 </style>
+<style>/* ILS 7.9.2 — impressão/PDF: uma regra por destino, sem conflito entre blocos.
+   Cada botão marca o corpo da página (ils-print-report/cases/licenses) e só a tela
+   daquele destino entra no papel; sem marca, imprime a tela ativa. */
+@page{size:A4 portrait;margin:14mm 12mm}
+@media print{
+ body{background:#fff!important}
+ .sidebar,.topbar,footer,.toast,.update-banner,#menuBackdrop{display:none!important}
+ .main{margin:0!important;padding:0!important;max-width:none!important}
+ .view{display:none!important}
+ .view.active{display:block!important}
+ body[class*="ils-print-"] .view{display:none!important}
+ body.ils-print-report #view-report,
+ body.ils-print-cases #view-intelligence,
+ body.ils-print-licenses #view-business{display:block!important}
+ /* Relatório executivo: só ele, em fluxo normal (nada de absolute/visibility) */
+ body.ils-print-report #view-report>*:not(#executiveReport){display:none!important}
+ body.ils-print-report #executiveReport{position:static!important;visibility:visible!important;margin:0!important;border:0;box-shadow:none;padding:0}
+ /* Casos: sem formulário de cadastro nem botões */
+ body.ils-print-cases .intelligence-panel{display:none!important}
+ /* Licenças: sem formulário de nova licença; resumo e carteira ficam */
+ body.ils-print-licenses #view-business .two-col{grid-template-columns:1fr!important}
+ body.ils-print-licenses #view-business .two-col>.panel:first-child{display:none!important}
+ body.ils-print-licenses .license-table th:last-child,
+ body.ils-print-licenses .license-table td:last-child{display:none!important}
+ /* Interativos nunca vão para o papel */
+ button,input,select,textarea,.form-actions,.share-actions,.sync-actions,
+ .business-actions,.case-actions,.field-actions,.queue-box{display:none!important}
+ .panel,.case-card,.business-stat{box-shadow:none!important}
+ .case-card{break-inside:avoid}
+ /* Tabelas cabendo no A4 retrato: sem min-width de tela nem rolagem */
+ .rep-table-wrap,.table-wrap{overflow:visible!important;border:0}
+ #executiveReport table,.license-table{width:100%!important;min-width:0!important;font-size:10.5px}
+ #executiveReport th,#executiveReport td,.license-table th,.license-table td{padding:5px 6px;overflow-wrap:anywhere;word-break:break-word}
+ thead{display:table-header-group}
+ tr{break-inside:avoid}
+ h2,h3{break-after:avoid}
+ th,.tag,.license-status{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
 </head>
 <body>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">ILS</span><span class="brand-copy"><strong>ILS 7.9.1</strong><small>Inteligência de conectividade</small></span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">ILS</span><span class="brand-copy"><strong>ILS 7.9.2</strong><small>Inteligência de conectividade</small></span></div>
     <div class="mode-switch" role="group" aria-label="Modo de uso">
       <button type="button" class="mode-btn" data-mode="internet">Preciso de Internet</button>
       <button type="button" class="mode-btn" data-mode="diagnosticar">Diagnosticar</button>
@@ -358,14 +389,14 @@ input,select,textarea{font-size:14px;min-height:44px}
       <button class="nav-item" data-view="about" data-mode="sistema"><span>ⓘ</span> Sobre e fontes</button>
       <button class="nav-item" data-view="legal" data-mode="sistema"><span>§</span> Termos e privacidade</button>
     </nav>
-    <div class="sidebar-bottom"><span class="status-dot"></span><span id="network-label">Verificando conexão…</span><small>ILS 7.9.1 · connectivity intelligence</small></div>
+    <div class="sidebar-bottom"><span class="status-dot"></span><span id="network-label">Verificando conexão…</span><small>ILS 7.9.2 · connectivity intelligence</small></div>
   </aside>
   <div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div>
   <main class="main">
-    <header class="topbar"><button class="mobile-menu" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">☰</button><div><span class="eyebrow">INTELIGÊNCIA DE CONECTIVIDADE E INCLUSÃO DIGITAL · ILS 7.9.1</span><h1 id="page-title">Visão geral</h1></div><div class="top-actions"><span class="pill" id="clock">--:--:--</span><button class="btn btn-ghost" id="refreshBtn">↻ Atualizar dados</button></div></header>
+    <header class="topbar"><button class="mobile-menu" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">☰</button><div><span class="eyebrow">INTELIGÊNCIA DE CONECTIVIDADE E INCLUSÃO DIGITAL · ILS 7.9.2</span><h1 id="page-title">Visão geral</h1></div><div class="top-actions"><span class="pill" id="clock">--:--:--</span><button class="btn btn-ghost" id="refreshBtn">↻ Atualizar dados</button></div></header>
     <section class="view active" id="view-overview">
       <div class="hero">
-        <div><span class="eyebrow light">ILS 7.9.1 · INTELIGÊNCIA DE CONECTIVIDADE</span><h2>Investigar. Identificar.<br><em>Conectar.</em></h2><p>Encontre acesso autorizado, teste sua conexão e entenda as opções satelitais — sem promessa de Internet grátis por satélite.</p><div class="hero-actions"><button class="btn btn-primary" data-goto="locator">Encontrar Wi-Fi perto de mim <span>→</span></button><button class="btn btn-outline" data-goto="access">Programas de acesso gratuito</button></div></div>
+        <div><span class="eyebrow light">ILS 7.9.2 · INTELIGÊNCIA DE CONECTIVIDADE</span><h2>Investigar. Identificar.<br><em>Conectar.</em></h2><p>Encontre acesso autorizado, teste sua conexão e entenda as opções satelitais — sem promessa de Internet grátis por satélite.</p><div class="hero-actions"><button class="btn btn-primary" data-goto="locator">Encontrar Wi-Fi perto de mim <span>→</span></button><button class="btn btn-outline" data-goto="access">Programas de acesso gratuito</button></div></div>
         <div class="orbit-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="planet">🌐</div><div class="sat sat-a">✦</div><div class="sat sat-b">✦</div></div>
       </div>
       <article class="panel onboarding-panel" id="onboardingPanel" hidden>
@@ -902,16 +933,17 @@ input,select,textarea{font-size:14px;min-height:44px}
 <section class="view" id="view-about">
       <div class="section-head"><div><span class="eyebrow">DOCUMENTAÇÃO</span><h2>Sobre o ILS</h2></div></div>
       <div class="panel prose"><h3>Objetivo original</h3><blockquote>“Desenvolver um gerador de Internet gratuita, através de sinal livre de satélite.”</blockquote><p>O ILS investiga a viabilidade dessa ideia por meio de dados orbitais, documentação de radiofrequência e identificação de alternativas de conectividade gratuita e autorizada. O software não gera sinal de satélite nem desbloqueia redes privadas.</p><h3>Fontes técnicas</h3><ul><li><a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak — dados orbitais</a></li><li><a href="https://www.gov.br/anatel/pt-br" target="_blank" rel="noopener">Anatel — regulamentação e satélites</a></li><li><a href="https://www.gov.br/mcom/pt-br" target="_blank" rel="noopener">Ministério das Comunicações — programas de conectividade</a></li><li><a href="https://www.n2yo.com/" target="_blank" rel="noopener">N2YO — referência complementar de rastreamento</a></li></ul><h3>Privacidade e armazenamento</h3><p>Os dados do ILS ficam no armazenamento local deste navegador e não são enviados a servidor próprio. Serviços externos recebem somente o necessário para cada função: OpenStreetMap/Overpass recebe uma coordenada arredondada (grade de cerca de 300 m) na busca de Wi-Fi mapeado; o mapa recebe os blocos da área exibida; CelesTrak recebe o pedido de dados orbitais; Google/Cloudflare recebem as sondas de latência; o Observatório consulta agregados no Supabase; e o Google Maps só recebe o destino se você abrir “Como chegar”. Como em qualquer site, esses serviços veem o endereço IP da conexão. Use “Dados e backup” para exportar ou apagar tudo.</p><h3>Suporte e atualizações</h3>
-<p>Versão instalada: <strong>ILS 7.9.1</strong>. Quando uma nova versão for publicada no mesmo endereço, o ILS avisa nesta tela e oferece atualizar sem apagar seus dados locais. Antes de atualizar, exporte um backup em “Dados e backup”.</p>
+<p>Versão instalada: <strong>ILS 7.9.2</strong>. Quando uma nova versão for publicada no mesmo endereço, o ILS avisa nesta tela e oferece atualizar sem apagar seus dados locais. Antes de atualizar, exporte um backup em “Dados e backup”.</p>
 <div class="field-actions">
  <button type="button" class="btn btn-primary" id="checkUpdate">Verificar atualização</button>
  <button type="button" class="btn btn-ghost" id="supportReport">Exportar relatório de suporte</button>
  <button type="button" class="btn btn-ghost" id="onboardingReopen">Ver o guia de 60 segundos</button>
- <a class="btn btn-ghost" href="mailto:onsite.limavirtual@gmail.com?subject=Suporte%20ILS%207.9.1">Falar com o suporte</a>
+ <a class="btn btn-ghost" href="mailto:onsite.limavirtual@gmail.com?subject=Suporte%20ILS%207.9.2">Falar com o suporte</a>
 </div>
 <p class="micro">O relatório de suporte contém versão, navegador, modo de uso, quantidade de registros locais e últimos erros técnicos. Não contém conteúdo dos seus casos, coordenadas, senhas ou tokens. Confira o arquivo antes de enviar.</p>
 <h3>Histórico de versões</h3>
 <ul>
+<li><strong>7.9.2</strong> — correção de impressão: relatório executivo, casos e licenças imprimem/salvam em PDF com conteúdo (sem páginas em branco no Android), tabelas cabendo no A4 e limpeza da marca de impressão só após a prévia.</li>
 <li><strong>7.9.1</strong> — correção de evidência: “antes” e “depois” precisam ser medições distintas (a mesma medição dos dois lados não fecha caso nem conta como evidência completa) e mensagem clara quando o limite de e-mails do projeto bloqueia o link de acesso.</li>
 <li><strong>7.9.0</strong> — confiança e operação: cache próprio da busca Wi-Fi com resultado salvo rotulado quando as fontes públicas caem, importação de telemetria do provedor por CSV e conta institucional opcional com sincronização (dormente até configurar projeto Supabase dedicado).</li>
 <li><strong>7.8.0</strong> — experiência sem fricção: jornada Medir → Diagnosticar → Compartilhar, onboarding de 60 segundos, compartilhar em 1 toque (WhatsApp/PDF/JSON) e fila offline local que não perde medição.</li>
@@ -933,7 +965,7 @@ input,select,textarea{font-size:14px;min-height:44px}
     </section>
     
 <section class="view" id="view-business">
-  <div class="section-head"><div><span class="eyebrow">ILS 7.9.1 · OPERAÇÃO E MONETIZAÇÃO</span><h2>Negócios e licenças</h2><p class="muted">Gestão local demonstrativa do modelo de licenciamento de uso.</p></div><span class="tag tag-green">Licença de uso · não venda</span></div>
+  <div class="section-head"><div><span class="eyebrow">ILS 7.9.2 · OPERAÇÃO E MONETIZAÇÃO</span><h2>Negócios e licenças</h2><p class="muted">Gestão local demonstrativa do modelo de licenciamento de uso.</p></div><span class="tag tag-green">Licença de uso · não venda</span></div>
   <div class="business-note"><strong>Modo de demonstração:</strong> os registros abaixo ficam somente neste navegador. Não existe autenticação administrativa, cobrança, validação criptográfica, sincronização ou emissão fiscal nesta versão. Não utilize este painel como mecanismo seguro de controle de licenças pagas.</div>
   <div class="business-grid">
     <div class="business-stat"><small>Licenças cadastradas neste dispositivo</small><strong id="bizTotal">0</strong><span class="micro">Registros locais</span></div>
@@ -1135,7 +1167,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 </section>
 
 <section class="view" id="view-legal">
-  <div class="section-head"><div><span class="eyebrow">INFORMAÇÕES LEGAIS · ILS 7.9.1</span><h2>Termos de uso e Política de Privacidade</h2><p class="muted">Versão 1.1 dos termos, vigente desde 21/12/2026. Minuta operacional: revisão jurídica e preenchimento dos dados fiscais reais são necessários antes da oferta comercial.</p></div></div>
+  <div class="section-head"><div><span class="eyebrow">INFORMAÇÕES LEGAIS · ILS 7.9.2</span><h2>Termos de uso e Política de Privacidade</h2><p class="muted">Versão 1.1 dos termos, vigente desde 21/12/2026. Minuta operacional: revisão jurídica e preenchimento dos dados fiscais reais são necessários antes da oferta comercial.</p></div></div>
   <div class="panel prose legal-panel">
     <h3>Identificação e propriedade intelectual</h3>
     <p><strong>ILS — Inteligência de Conectividade</strong><br><strong>Responsável indicado nesta fase:</strong> Nailson Lima · Pessoa Física<br><strong>Contato:</strong> <a href="mailto:onsite.limavirtual@gmail.com">onsite.limavirtual@gmail.com</a><br><strong>Direitos autorais:</strong> © 2026 Nailson Lima. Todos os direitos reservados.</p>
@@ -1180,7 +1212,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 #view-observatory table{width:100%;border-collapse:collapse;min-width:650px}
 #view-observatory th,#view-observatory td{padding:10px;border-bottom:1px solid var(--border,#dce3ec);text-align:left}
 </style>
-<div class="section-head"><div><span class="eyebrow">ILS 7.9.1 · INTELIGÊNCIA NACIONAL</span><h2>Observatório Nacional de Conectividade</h2><p class="muted">Indicadores públicos agregados do backend compartilhado Painel Lima Virtual.</p></div><div class="form-actions"><button class="btn btn-primary" id="obsRefresh" type="button">↻ Atualizar dados</button><button class="btn btn-ghost" id="obsExport" type="button">Exportar CSV agregado</button></div></div>
+<div class="section-head"><div><span class="eyebrow">ILS 7.9.2 · INTELIGÊNCIA NACIONAL</span><h2>Observatório Nacional de Conectividade</h2><p class="muted">Indicadores públicos agregados do backend compartilhado Painel Lima Virtual.</p></div><div class="form-actions"><button class="btn btn-primary" id="obsRefresh" type="button">↻ Atualizar dados</button><button class="btn btn-ghost" id="obsExport" type="button">Exportar CSV agregado</button></div></div>
 <div class="notice"><strong>Privacidade e transparência</strong><span>Este painel consulta exclusivamente uma função pública de agregação. Não recebe identificadores de usuários, coordenadas individuais, registros brutos ou localidades abaixo do limite mínimo de cinco participantes distintos por grupo. Os dados disponíveis podem estar vazios até que haja amostra suficiente.</span></div>
 <div id="obsApiStatus" class="result-box" role="status" aria-live="polite">Aguardando consulta ao backend compartilhado…</div>
 <div class="obs-controls"><label>Período<select id="obsFilterPeriod"><option value="all">Todo o histórico agregado</option><option value="1">Últimas 24 horas</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select></label></div>
@@ -1192,7 +1224,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 <div class="panel" style="margin-top:14px"><h3>Limites da evidência</h3><p>O backend atualmente publica somente grupos com pelo menos cinco participantes distintos. Os dados existentes podem não alcançar esse limiar; nesse caso, a resposta vazia é comportamento esperado de proteção de privacidade, e não falha de conexão. Latência agregada não equivale a ping ICMP nem a teste de velocidade. UF, tipo de rede e categoria dependem do preenchimento válido na origem.</p></div>
 </section>
 <footer>
-  <span>© 2026 Nailson Lima · ILS 7.9.1 · Todos os direitos reservados.</span>
+  <span>© 2026 Nailson Lima · ILS 7.9.2 · Todos os direitos reservados.</span>
   <span><a href="#/legal" data-goto="legal">Termos de uso e Política de Privacidade</a> · <a href="mailto:onsite.limavirtual@gmail.com">onsite.limavirtual@gmail.com</a></span>
 </footer>
   
@@ -1202,6 +1234,30 @@ input,select,textarea{font-size:14px;min-height:44px}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script>
+/* ILS 7.9.2 — impressão: marca o destino no corpo da página, imprime e só limpa no
+   afterprint (no Android a prévia captura depois do window.print()).
+   Fallback: mudança do matchMedia print e teto de segurança de 60 s. */
+window.ilsPrintWithClass=function(cls,cleanup){
+ var classes=["ils-print-report","ils-print-cases","ils-print-licenses"];
+ classes.forEach(function(c){document.body.classList.remove(c);});
+ document.body.classList.add(cls);
+ var done=false;
+ function finish(){
+  if(done)return;done=true;
+  document.body.classList.remove(cls);
+  window.removeEventListener("afterprint",finish);
+  try{if(mq&&mq.removeEventListener)mq.removeEventListener("change",onMq);}catch(_){}
+  if(typeof cleanup==="function"){try{cleanup();}catch(_){}}
+ }
+ function onMq(e){if(!e.matches)finish();}
+ var mq=null;
+ try{mq=window.matchMedia("print");if(mq.addEventListener)mq.addEventListener("change",onMq);}catch(_){}
+ window.addEventListener("afterprint",finish);
+ setTimeout(finish,60000);
+ requestAnimationFrame(function(){requestAnimationFrame(function(){window.print();});});
+};
+</script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 <script>
 const satelliteLibraryReady = (async () => {
@@ -1219,7 +1275,7 @@ const satelliteLibraryReady = (async () => {
       }
       window.satellite = mod;
       window.ILS_ORBITAL_DIAGNOSTIC = {
-        status: "ready", version: "7.9.1", provider: url,
+        status: "ready", version: "7.9.2", provider: url,
         loadedAt: new Date().toISOString()
       };
       return mod;
@@ -1234,7 +1290,7 @@ const satelliteLibraryReady = (async () => {
     ? "A página foi aberta como arquivo local (file/content://). O navegador pode bloquear módulos ESM externos. Publique/abra o ILS por HTTPS (GitHub Pages) ou localhost e tente novamente."
     : "Não foi possível carregar satellite.js 7.2.0 pelo provedor fixado. Verifique rede, DNS, bloqueador de conteúdo e política CORS.";
   window.ILS_ORBITAL_DIAGNOSTIC = {
-    status: "error", version: "7.9.1", protocol: location.protocol,
+    status: "error", version: "7.9.2", protocol: location.protocol,
     origin: location.origin, message, failures, checkedAt: new Date().toISOString()
   };
   console.error("Diagnóstico de carregamento orbital:", window.ILS_ORBITAL_DIAGNOSTIC);
@@ -1449,7 +1505,7 @@ $("#testNetworkQuality")?.addEventListener("click",testBasicLatency);
  $s("ilsSignalCsv")?.addEventListener("click",()=>{if(!samples.length){$s("ilsSignalStatus").textContent="Execute um teste antes de exportar.";return;}
   const rows=[["sonda","data_hora_UTC","latencia_ms","resultado"],...samples.map((x,i)=>[i+1,x.at,x.ms??"",x.ms===null?(x.error||"falha"):"ok"])];
   const csv="\uFEFF"+rows.map(r=>r.map(csvCell).join(";")).join("\r\n");
-  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ILS_Signal_Intelligence_7.9.1.csv";a.click();URL.revokeObjectURL(url);
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ILS_Signal_Intelligence_7.9.2.csv";a.click();URL.revokeObjectURL(url);
  });
  window.addEventListener("resize",draw);render();
 })();
@@ -1500,7 +1556,7 @@ function renderMeasureHistory(){
  }).join("");
 }
 document.getElementById("measureExport")?.addEventListener("click",()=>{
- downloadFile("ils-medicoes-7.9.1.json",JSON.stringify({application:"ILS",version:"7.9.1",schema:"ils.measurement.v1",exportedAt:new Date().toISOString(),measurements:ilsMeasures()},null,2),"application/json");
+ downloadFile("ils-medicoes-7.9.2.json",JSON.stringify({application:"ILS",version:"7.9.2",schema:"ils.measurement.v1",exportedAt:new Date().toISOString(),measurements:ilsMeasures()},null,2),"application/json");
 });
 let throughputAbort=null;
 async function measureThroughput(){
@@ -1596,7 +1652,7 @@ async function scanWifiNetworks(){
 document.getElementById("scanWifiNetworks")?.addEventListener("click",scanWifiNetworks);
 document.getElementById("wifiScanExport")?.addEventListener("click",()=>{
  if(!lastWifiScan)return;
- downloadFile("ils-varredura-wifi-7.9.1.json",JSON.stringify({application:"ILS",version:"7.9.1",note:"BSSID mascarado; leitura local do aparelho.",...lastWifiScan},null,2),"application/json");
+ downloadFile("ils-varredura-wifi-7.9.2.json",JSON.stringify({application:"ILS",version:"7.9.2",note:"BSSID mascarado; leitura local do aparelho.",...lastWifiScan},null,2),"application/json");
 });
 
 function tick(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString("pt-BR");}tick();setInterval(tick,1000);
@@ -1908,17 +1964,17 @@ function downloadFile(name,content,type){
  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 $("#exportJson")?.addEventListener("click",()=>{
- const saved=readProject(),payload={product:"ILS",version:"7.9.1",generatedAt:new Date().toISOString(),savedProject:saved,localOpportunities:state.opportunities,limitations:["Relatório não comprova cobertura nem acesso gratuito","Dados fornecidos pelo usuário não foram verificados externamente","Nenhum teste físico satelital é executado pelo relatório"]};
- downloadFile("ils-relatorio-7.9.1.json",JSON.stringify(payload,null,2),"application/json");
+ const saved=readProject(),payload={product:"ILS",version:"7.9.2",generatedAt:new Date().toISOString(),savedProject:saved,localOpportunities:state.opportunities,limitations:["Relatório não comprova cobertura nem acesso gratuito","Dados fornecidos pelo usuário não foram verificados externamente","Nenhum teste físico satelital é executado pelo relatório"]};
+ downloadFile("ils-relatorio-7.9.2.json",JSON.stringify(payload,null,2),"application/json");
 });
 $("#exportCsv")?.addEventListener("click",()=>{
  const saved=readProject();if(!saved){toast("Salve primeiro uma avaliação de viabilidade.");return;}
  const r=evaluateProject(saved.project),rows=[["Requisito","Situação","Detalhe"],...r.checks.map(c=>[c.label,c.ok?"Confirmado":c.block?"Bloqueio":"Pendente",c.detail])];
  const csv=rows.map(row=>row.map(csvCell).join(";")).join("\r\n");
- downloadFile("ils-checklist-7.9.1.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
+ downloadFile("ils-checklist-7.9.2.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
 });
 $("#showValidation")?.addEventListener("click",()=>{
- $("#validation-report").innerHTML=`<h3>Quadro de validação ILS 7.9.1</h3><table class="report-table"><tbody>
+ $("#validation-report").innerHTML=`<h3>Quadro de validação ILS 7.9.2</h3><table class="report-table"><tbody>
  <tr><td>Interface PWA e navegação</td><td>Implementada; validar em hospedagem</td></tr>
  <tr><td>Catálogo OMM JSON CelesTrak</td><td>Consulta externa; teste ao vivo pendente</td></tr>
  <tr><td>Mapa e propagação orbital</td><td>Estimativa implementada; comparação independente pendente</td></tr>
@@ -1937,7 +1993,7 @@ if(priorProject?.project){
 }
 
 
-const ILS_VERSION="7.9.1";
+const ILS_VERSION="7.9.2";
 const ILS_BACKUP_VERSION=2;
 function ilsLocalKeys(){const keys=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^ils/i.test(k)&&k!=="ils-sync-config-v1"&&k!=="ils-sync-session-v1")keys.push(k);}}catch(_){}return keys.sort();}
 function localBackupPayload(){
@@ -2112,8 +2168,8 @@ document.getElementById("supportReport")?.addEventListener("click",()=>{
  let counts={},errors=[];
  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^ils/i.test(k))counts[k]=(localStorage.getItem(k)||"").length;}}catch(_){}
  try{errors=JSON.parse(localStorage.getItem("ils-error-log-v1")||"[]");}catch(_){}
- downloadFile("ils-relatorio-suporte-7.9.1.json",JSON.stringify({
-  application:"ILS",version:"7.9.1",generatedAt:new Date().toISOString(),
+ downloadFile("ils-relatorio-suporte-7.9.2.json",JSON.stringify({
+  application:"ILS",version:"7.9.2",generatedAt:new Date().toISOString(),
   note:"Sem conteúdo de casos, coordenadas, senhas ou tokens. Confira antes de enviar.",
   userAgent:navigator.userAgent,language:navigator.language,online:navigator.onLine,
   mode:(()=>{try{return localStorage.getItem("ils-mode-v1")}catch{return null}})(),
@@ -2182,14 +2238,14 @@ document.getElementById("caseClear")?.addEventListener("click",()=>{
 document.getElementById("caseRefresh")?.addEventListener("click",renderCases);
 document.getElementById("caseExport")?.addEventListener("click",()=>{
  const items=readCases();if(!items.length){toast("Não há registros para exportar.");return;}
- downloadFile("ils-relatorios-conectividade-7.9.1.json",JSON.stringify({application:"ILS",version:"7.9.1",exportedAt:new Date().toISOString(),records:items.map(c=>({case:c,analysis:analyzeCase(c)})),limitations:["Informações declaradas pelo usuário não foram verificadas","Não há confirmação automática de cobertura ou elegibilidade","Relatório é triagem preliminar e não substitui avaliação técnica"]},null,2),"application/json");
+ downloadFile("ils-relatorios-conectividade-7.9.2.json",JSON.stringify({application:"ILS",version:"7.9.2",exportedAt:new Date().toISOString(),records:items.map(c=>({case:c,analysis:analyzeCase(c)})),limitations:["Informações declaradas pelo usuário não foram verificadas","Não há confirmação automática de cobertura ou elegibilidade","Relatório é triagem preliminar e não substitui avaliação técnica"]},null,2),"application/json");
 });
 document.getElementById("casePrint")?.addEventListener("click",()=>{
  const items=readCases();if(!items.length){toast("Não há registros para imprimir.");return;}
  const box=document.getElementById("caseList");
  const old=box.innerHTML;
  box.innerHTML=items.slice().reverse().map(c=>{const a=analyzeCase(c);return `<article class="case-card"><h3>${esc(c.name)}</h3><p><strong>Local:</strong> ${esc(c.city)} / ${esc(c.uf)} · <strong>Tipo:</strong> ${esc(c.type)}</p><p><strong>Público estimado:</strong> ${c.users||"Não informado"} · <strong>Condição:</strong> ${esc(c.current)}</p><p><strong>Necessidade:</strong> ${esc(c.need)}</p><p><strong>Energia:</strong> ${esc(c.power)} · <strong>Visada:</strong> ${esc(c.sky)}</p><p><strong>Análise:</strong> ${esc(a.status)}</p><p><strong>Pendências:</strong> ${a.pending.map(esc).join("; ")||"Nenhuma pendência cadastral"}</p><p><strong>Próximas ações:</strong> ${a.recommendations.map(esc).join("; ")}</p><p><strong>Observações:</strong> ${esc(c.evidence||"Não informadas")}</p><p class="micro">${esc(a.disclaimer)}</p></article>`}).join("");
- window.print();box.innerHTML=old;renderCases();
+ window.ilsPrintWithClass("ils-print-cases",function(){box.innerHTML=old;renderCases();});
 });
 document.getElementById("caseList")?.addEventListener("click",e=>{
  const open=e.target.closest("[data-case-open]"),del=e.target.closest("[data-case-delete]");
@@ -2547,7 +2603,7 @@ document.addEventListener('click',e=>{
  refreshWifiFieldExportBtn();renderPublicWifiResults();
 });
 document.getElementById('wifiFieldExport')?.addEventListener('click',()=>{
- downloadFile('ils-verificacoes-campo-wifi-7.9.1.json',JSON.stringify({application:'ILS',version:'7.9.1',exportedAt:new Date().toISOString(),note:'Verificações locais do usuário; não publicadas no OpenStreetMap.',checks:wifiFieldChecks()},null,2),'application/json');
+ downloadFile('ils-verificacoes-campo-wifi-7.9.2.json',JSON.stringify({application:'ILS',version:'7.9.2',exportedAt:new Date().toISOString(),note:'Verificações locais do usuário; não publicadas no OpenStreetMap.',checks:wifiFieldChecks()},null,2),'application/json');
 });
 refreshWifiLastBtn();refreshWifiFieldExportBtn();
 ['publicWifiType','publicWifiAccess','publicWifiSort'].forEach(id=>document.getElementById(id)?.addEventListener('change',renderPublicWifiResults));
@@ -2576,8 +2632,8 @@ document.getElementById("licPlan")?.addEventListener("change",e=>{const v={Livre
 document.getElementById("licenseForm")?.addEventListener("submit",e=>{e.preventDefault();const row={id:"lic-"+Date.now(),name:document.getElementById("licName").value.trim(),email:document.getElementById("licEmail").value.trim(),plan:document.getElementById("licPlan").value,value:Number(document.getElementById("licValue").value||0),start:licStart.value,end:licEnd.value,notes:document.getElementById("licNotes").value.trim(),createdAt:new Date().toISOString()};if(!row.name||!row.email||!row.start||!row.end||row.end<row.start){toast("Confira os dados e o período da licença.");return}const rows=readIlsLicenses();rows.push(row);if(saveIlsLicenses(rows)){e.target.reset();const d=new Date();licStart.value=d.toISOString().slice(0,10);d.setDate(d.getDate()+30);licEnd.value=d.toISOString().slice(0,10);document.getElementById("licValue").value="9.90";renderIlsLicenses();toast("Registro local criado. Pagamento não foi verificado.")}});
 document.getElementById("licenseRows")?.addEventListener("click",e=>{const b=e.target.closest("[data-lic-delete]");if(!b)return;if(confirm("Excluir este registro local?")){saveIlsLicenses(readIlsLicenses().filter(x=>x.id!==b.dataset.licDelete));renderIlsLicenses()}});
 document.getElementById("refreshLicenses")?.addEventListener("click",renderIlsLicenses);
-document.getElementById("exportLicenses")?.addEventListener("click",()=>{const rows=readIlsLicenses();downloadFile("ils-registro-local-licencas-7.9.1.json",JSON.stringify({application:"ILS 7.9.1",exportedAt:new Date().toISOString(),mode:"local-demonstration-only",paymentVerified:false,licenses:rows},null,2),"application/json")});
-document.getElementById("printLicenses")?.addEventListener("click",()=>{renderIlsLicenses();window.print()});
+document.getElementById("exportLicenses")?.addEventListener("click",()=>{const rows=readIlsLicenses();downloadFile("ils-registro-local-licencas-7.9.2.json",JSON.stringify({application:"ILS 7.9.2",exportedAt:new Date().toISOString(),mode:"local-demonstration-only",paymentVerified:false,licenses:rows},null,2),"application/json")});
+document.getElementById("printLicenses")?.addEventListener("click",()=>{renderIlsLicenses();window.ilsPrintWithClass("ils-print-licenses")});
 
 /* ILS 7.6.4 — módulos Remote e Impact: registros locais transparentes, sem alegação de validação automática. */
 (()=>{
@@ -2607,7 +2663,7 @@ document.getElementById("printLicenses")?.addEventListener("click",()=>{renderIl
   $("remoteResult").innerHTML='<h4>'+safe(r.level)+'</h4><ul>'+rec.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul><p><strong>Próxima etapa:</strong> visita técnica, medições georreferenciadas, confirmação de fornecedores e estimativa de custo.</p><p class="micro">Resultado preliminar baseado nos dados informados; não é previsão de cobertura nem projeto executivo.</p>';
   const rows=read(REMOTE);rows.push(r);if(write(REMOTE,rows)){renderRemote();toast("Diagnóstico salvo neste dispositivo.");}
  });
- $("remoteExport")?.addEventListener("click",()=>downloadFile("ils-diagnosticos-remotos-7.9.1.json",JSON.stringify({exportedAt:new Date().toISOString(),records:read(REMOTE)},null,2),"application/json"));
+ $("remoteExport")?.addEventListener("click",()=>downloadFile("ils-diagnosticos-remotos-7.9.2.json",JSON.stringify({exportedAt:new Date().toISOString(),records:read(REMOTE)},null,2),"application/json"));
  function renderImpact(){
   const rows=read(IMPACT),verified=rows.filter(r=>r.verified==="yes"),people=verified.reduce((a,r)=>a+r.people,0);
   if($("impactCount"))$("impactCount").textContent=rows.length;
@@ -2627,7 +2683,7 @@ document.getElementById("printLicenses")?.addEventListener("click",()=>{renderIl
  $("impactExport")?.addEventListener("click",()=>{
   const rows=read(IMPACT),cols=["name","action","beforeDate","afterDate","downBefore","downAfter","upBefore","upAfter","pingBefore","pingAfter","people","verified","evidence"];
   const csv=[cols.join(";"),...rows.map(r=>cols.map(k=>csvCell(r[k])).join(";"))].join("\n");
-  downloadFile("ils-impacto-7.9.1.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
+  downloadFile("ils-impacto-7.9.2.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
  });
  renderRemote();renderImpact();
 })();
@@ -2804,12 +2860,12 @@ function siRender(){const el=document.getElementById("si-result");if(!el)return;
 function siRead(){try{const x=JSON.parse(localStorage.getItem(SI_KEY)||"[]");return Array.isArray(x)?x:[];}catch{return[];}}
 document.getElementById("si-analyze")?.addEventListener("click",siRender);
 document.getElementById("si-save")?.addEventListener("click",()=>{const a=siRender();if(!a)return;const rows=siRead();rows.push(a);try{localStorage.setItem(SI_KEY,JSON.stringify(rows.slice(-500)));toast("Avaliação satelital salva neste dispositivo.");}catch(e){toast("Não foi possível salvar: armazenamento cheio.");}});
-document.getElementById("si-export")?.addEventListener("click",()=>{const rows=siRead();const blob=new Blob([JSON.stringify({application:"ILS",module:"Satellite Intelligence",version:"7.9.1",exportedAt:new Date().toISOString(),records:rows},null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="ils-satellite-intelligence.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
+document.getElementById("si-export")?.addEventListener("click",()=>{const rows=siRead();const blob=new Blob([JSON.stringify({application:"ILS",module:"Satellite Intelligence",version:"7.9.2",exportedAt:new Date().toISOString(),records:rows},null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="ils-satellite-intelligence.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
 
 // ILS 7.6.4 — registro local e limitado de erros para auditoria; não envia dados à rede.
 (function ilsLocalErrorAudit(){
  const KEY='ils-local-error-audit-v1';
- function record(entry){try{const rows=JSON.parse(localStorage.getItem(KEY)||'[]');rows.push({...entry,at:new Date().toISOString(),page:location.pathname,version:'7.9.1'});localStorage.setItem(KEY,JSON.stringify(rows.slice(-40)));}catch(_){/* armazenamento indisponível: não interromper a aplicação */}}
+ function record(entry){try{const rows=JSON.parse(localStorage.getItem(KEY)||'[]');rows.push({...entry,at:new Date().toISOString(),page:location.pathname,version:'7.9.2'});localStorage.setItem(KEY,JSON.stringify(rows.slice(-40)));}catch(_){/* armazenamento indisponível: não interromper a aplicação */}}
  window.addEventListener('error',e=>record({type:'error',message:String(e.message||'Erro JavaScript'),source:String(e.filename||''),line:Number(e.lineno||0),column:Number(e.colno||0)}));
  window.addEventListener('unhandledrejection',e=>record({type:'unhandledrejection',message:String(e.reason?.message||e.reason||'Promise rejeitada')}));
  window.ILS_getLocalErrorAudit=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}};
@@ -3307,7 +3363,7 @@ refresh();
  function fmtDate(v){const d=new Date(v);return isNaN(d)?"—":d.toLocaleString("pt-BR");}
  async function build(){
   const m=meta(),data=collect(),generatedAt=new Date().toISOString();
-  const payload={product:"ILS — Inteligência de Conectividade",version:"7.9.1",generatedAt,identification:m,data,
+  const payload={product:"ILS — Inteligência de Conectividade",version:"7.9.2",generatedAt,identification:m,data,
    limitations:[
     "Dados declarados pelo responsável não foram verificados por fonte externa, salvo onde indicado como medição ou verificação de campo.",
     "Pontos Wi-Fi mapeados são registros públicos do OpenStreetMap e podem estar desatualizados; a confirmação em campo é a evidência válida.",
@@ -3341,12 +3397,12 @@ refresh();
   const checkRows=data.checks.map(c=>["Registro OSM "+c.id,c.status==="confirmado"?"Confirmado em campo":"Problema relatado",fmtDate(c.at),c.note||""]);
   const obsRows=(data.observatory?.rows||[]).slice(0,20).map(r=>[r.event_day||r.day||"—",r.uf||"—",r.network_type||"—",r.event_count??"—",r.contributor_count??"—"]);
   box.innerHTML=`
-   <span class="eyebrow">ILS 7.9.1 · INTELIGÊNCIA DE CONECTIVIDADE</span>
+   <span class="eyebrow">ILS 7.9.2 · INTELIGÊNCIA DE CONECTIVIDADE</span>
    <h2>Relatório executivo de conectividade</h2>
    <p><strong>Organização:</strong> ${esc(m.org||"Não informada")} · <strong>Responsável:</strong> ${esc(m.owner||"Não informado")}<br>
    <strong>Abrangência:</strong> ${esc(m.area||"Não informada")} · <strong>Período:</strong> ${esc(m.period||"Não informado")}<br>
    <strong>Objetivo:</strong> ${esc(m.objective||"Não informado")}<br>
-   <strong>Gerado em:</strong> ${esc(fmtDate(generatedAt))} · <strong>Versão do ILS:</strong> 7.9.1</p>
+   <strong>Gerado em:</strong> ${esc(fmtDate(generatedAt))} · <strong>Versão do ILS:</strong> 7.9.2</p>
    <h3>Resumo</h3>
    <p>${data.cases.length} caso(s) de conectividade registrado(s), ${data.measures.length} medição(ões) salva(s), ${data.checks.length} verificação(ões) de campo (${confirmed} confirmação(ões) e ${reported} relato(s) de problema) e ${data.observatory?.rows?.length||0} grupo(s) agregado(s) do Observatório em cache local.</p>
    <h3>Metodologia</h3>
@@ -3393,13 +3449,11 @@ refresh();
  document.getElementById("repGenerate")?.addEventListener("click",render);
  document.getElementById("repPrint")?.addEventListener("click",async()=>{
   await render();
-  document.body.classList.add("ils-print-report");
-  window.print();
-  setTimeout(()=>document.body.classList.remove("ils-print-report"),500);
+  window.ilsPrintWithClass("ils-print-report");
  });
  document.getElementById("repExport")?.addEventListener("click",async()=>{
   if(!lastPackage)await render();
-  downloadFile("ils-relatorio-executivo-7.9.1.json",JSON.stringify(lastPackage,null,2),"application/json");
+  downloadFile("ils-relatorio-executivo-7.9.2.json",JSON.stringify(lastPackage,null,2),"application/json");
  });
  loadMeta();
 })();
@@ -3529,7 +3583,7 @@ function buildPackage(c){
  const diag=diagnoses()[c.id];
  const pkg={schema:"ils-nnc-evidence",schema_version:"1.0",
   package_id:(crypto&&crypto.randomUUID)?crypto.randomUUID():"pkg-"+Date.now(),
-  created_at:new Date().toISOString(),origin:{system:"ils",version:"7.9.1"},
+  created_at:new Date().toISOString(),origin:{system:"ils",version:"7.9.2"},
   case:{case_id:String(c.id),title:String(c.name||"Caso sem título").slice(0,200),organization:"",status:c.pilotStatus==="fechado"?"closed":"open",opened_at:c.createdAt||new Date().toISOString(),location},
   measurements,field_checks,
   diagnosis:diag?diag.diagnosis:null,
