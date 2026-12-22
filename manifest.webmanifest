@@ -1,23 +1,38 @@
 {
   "id": "./",
-  "name": "ILS — Internet Livre Satelital",
+  "name": "ILS 7.5.0 — Inteligência de Conectividade",
   "short_name": "ILS",
-  "description": "Inteligência de conectividade e inclusão digital",
+  "lang": "pt-BR",
+  "categories": ["utilities", "productivity"],
+  "description": "Inteligência de conectividade, diagnóstico de capacidade do dispositivo e análise satelital.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f3f6fb",
-  "theme_color": "#071525",
+  "background_color": "#051226",
+  "theme_color": "#051226",
+  "shortcuts": [
+    {"name": "Wi-Fi público perto de mim", "url": "./index.html#/locator"},
+    {"name": "Testar minha conexão", "url": "./index.html#/diagnostics"},
+    {"name": "Viabilidade de um local", "url": "./index.html#/feasibility"}
+  ],
   "icons": [
     {
       "src": "./icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
