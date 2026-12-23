@@ -7,13 +7,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#071525">
 <meta name="description" content="ILS — inteligência de conectividade e inclusão digital: localização de pontos Wi-Fi mapeados, oportunidades públicas e diagnóstico preliminar.">
-<meta name="application-name" content="ILS 7.9.2 — Inteligência de Conectividade">
+<meta name="application-name" content="ILS 7.9.3 — Inteligência de Conectividade">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./icon-192.png">
-<title>ILS 7.9.2 — Inteligência de Conectividade</title>
+<title>ILS 7.9.3 — Inteligência de Conectividade</title>
 <link rel="canonical" href="https://ils.limavirtual.com.br/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -89,7 +89,7 @@ footer a:hover{text-decoration:underline}
 .analysis-chip{background:#f4f7fb;border:1px solid var(--line);border-radius:9px;padding:12px}
 .analysis-chip strong{display:block;font:600 14px 'Space Grotesk';margin-top:5px}
 @media(max-width:760px){.analysis-grid{grid-template-columns:1fr}}
-/* Impressão: regras consolidadas no bloco ILS 7.9.2 ao fim do <head>. */
+/* Impressão: regras consolidadas no bloco ILS 7.9.3 ao fim do <head>. */
 
 .brand{display:flex;align-items:center;gap:12px;padding:0 8px 24px;min-height:78px;min-width:0}
 .brand-symbol{display:none}
@@ -229,7 +229,7 @@ html{scroll-behavior:auto}
 @media(max-width:380px){.satellite-card-grid{grid-template-columns:1fr}}
 
 </style>
-<meta name="ils-build" content="7.9.2-impressao-pdf">
+<meta name="ils-build" content="7.9.3-filtro-percurso">
 <style id="ils-lote2">
 /* ILS 7.6.4 — Lote 2: foco de produto e legibilidade */
 body{font-size:15px}
@@ -276,7 +276,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 #executiveReport th,#executiveReport td{border:1px solid #dfe6ef;padding:8px;text-align:left;vertical-align:top}
 #executiveReport th{background:#f3f6fb}
 #executiveReport .rep-hash{font-family:monospace;font-size:11px;word-break:break-all;background:#f6f9fd;border:1px dashed #cfdae8;border-radius:8px;padding:10px}
-/* Impressão do relatório: ver bloco ILS 7.9.2 ao fim do <head> (visibility não vence display:none de ancestral). */
+/* Impressão do relatório: ver bloco ILS 7.9.3 ao fim do <head> (visibility não vence display:none de ancestral). */
 </style>
 <style>/* ILS 7.8.0 — Lote 2: experiência sem fricção */
 .journey-panel{margin:18px 0}
@@ -308,10 +308,10 @@ input,select,textarea{font-size:14px;min-height:44px}
 .sync-actions .btn{min-height:52px;font-size:14px;padding:14px 18px;flex:1 1 170px}
 @media print{#telemetryPanel,#syncPanel{display:none!important}}
 </style>
-<style>/* ILS 7.9.2 — impressão/PDF: uma regra por destino, sem conflito entre blocos.
+<style>/* ILS 7.9.3 — impressão/PDF: uma regra por destino, sem conflito entre blocos.
    Cada botão marca o corpo da página (ils-print-report/cases/licenses) e só a tela
    daquele destino entra no papel; sem marca, imprime a tela ativa. */
-@page{size:A4 portrait;margin:14mm 12mm}
+@page{size:A4 portrait;margin:12mm 11mm}
 @media print{
  body{background:#fff!important}
  .sidebar,.topbar,footer,.toast,.update-banner,#menuBackdrop{display:none!important}
@@ -340,7 +340,9 @@ input,select,textarea{font-size:14px;min-height:44px}
  /* Tabelas cabendo no A4 retrato: sem min-width de tela nem rolagem */
  .rep-table-wrap,.table-wrap{overflow:visible!important;border:0}
  #executiveReport table,.license-table{width:100%!important;min-width:0!important;font-size:10.5px}
- #executiveReport th,#executiveReport td,.license-table th,.license-table td{padding:5px 6px;overflow-wrap:anywhere;word-break:break-word}
+ #executiveReport th,#executiveReport td,.license-table th,.license-table td{padding:5px 6px;overflow-wrap:break-word;word-break:normal;hyphens:none}
+ #executiveReport .rep-integrity{break-inside:avoid}
+ #executiveReport .rep-hash{word-break:break-all}
  thead{display:table-header-group}
  tr{break-inside:avoid}
  h2,h3{break-after:avoid}
@@ -351,7 +353,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 <body>
 <div class="app-shell">
   <aside class="sidebar" id="sidebar">
-    <div class="brand"><span class="brand-mark" aria-hidden="true">ILS</span><span class="brand-copy"><strong>ILS 7.9.2</strong><small>Inteligência de conectividade</small></span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true">ILS</span><span class="brand-copy"><strong>ILS 7.9.3</strong><small>Inteligência de conectividade</small></span></div>
     <div class="mode-switch" role="group" aria-label="Modo de uso">
       <button type="button" class="mode-btn" data-mode="internet">Preciso de Internet</button>
       <button type="button" class="mode-btn" data-mode="diagnosticar">Diagnosticar</button>
@@ -389,14 +391,14 @@ input,select,textarea{font-size:14px;min-height:44px}
       <button class="nav-item" data-view="about" data-mode="sistema"><span>ⓘ</span> Sobre e fontes</button>
       <button class="nav-item" data-view="legal" data-mode="sistema"><span>§</span> Termos e privacidade</button>
     </nav>
-    <div class="sidebar-bottom"><span class="status-dot"></span><span id="network-label">Verificando conexão…</span><small>ILS 7.9.2 · connectivity intelligence</small></div>
+    <div class="sidebar-bottom"><span class="status-dot"></span><span id="network-label">Verificando conexão…</span><small>ILS 7.9.3 · connectivity intelligence</small></div>
   </aside>
   <div id="menuBackdrop" class="menu-backdrop" aria-hidden="true"></div>
   <main class="main">
-    <header class="topbar"><button class="mobile-menu" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">☰</button><div><span class="eyebrow">INTELIGÊNCIA DE CONECTIVIDADE E INCLUSÃO DIGITAL · ILS 7.9.2</span><h1 id="page-title">Visão geral</h1></div><div class="top-actions"><span class="pill" id="clock">--:--:--</span><button class="btn btn-ghost" id="refreshBtn">↻ Atualizar dados</button></div></header>
+    <header class="topbar"><button class="mobile-menu" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar">☰</button><div><span class="eyebrow">INTELIGÊNCIA DE CONECTIVIDADE E INCLUSÃO DIGITAL · ILS 7.9.3</span><h1 id="page-title">Visão geral</h1></div><div class="top-actions"><span class="pill" id="clock">--:--:--</span><button class="btn btn-ghost" id="refreshBtn">↻ Atualizar dados</button></div></header>
     <section class="view active" id="view-overview">
       <div class="hero">
-        <div><span class="eyebrow light">ILS 7.9.2 · INTELIGÊNCIA DE CONECTIVIDADE</span><h2>Investigar. Identificar.<br><em>Conectar.</em></h2><p>Encontre acesso autorizado, teste sua conexão e entenda as opções satelitais — sem promessa de Internet grátis por satélite.</p><div class="hero-actions"><button class="btn btn-primary" data-goto="locator">Encontrar Wi-Fi perto de mim <span>→</span></button><button class="btn btn-outline" data-goto="access">Programas de acesso gratuito</button></div></div>
+        <div><span class="eyebrow light">ILS 7.9.3 · INTELIGÊNCIA DE CONECTIVIDADE</span><h2>Investigar. Identificar.<br><em>Conectar.</em></h2><p>Encontre acesso autorizado, teste sua conexão e entenda as opções satelitais — sem promessa de Internet grátis por satélite.</p><div class="hero-actions"><button class="btn btn-primary" data-goto="locator">Encontrar Wi-Fi perto de mim <span>→</span></button><button class="btn btn-outline" data-goto="access">Programas de acesso gratuito</button></div></div>
         <div class="orbit-art" aria-hidden="true"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="planet">🌐</div><div class="sat sat-a">✦</div><div class="sat sat-b">✦</div></div>
       </div>
       <article class="panel onboarding-panel" id="onboardingPanel" hidden>
@@ -599,7 +601,7 @@ input,select,textarea{font-size:14px;min-height:44px}
  <div class="signal-chart-wrap">
   <canvas id="ilsSignalChart" role="img" aria-label="Gráfico de latência por sonda; pontos ausentes representam sondas sem resposta.">Gráfico de latência das sondas.</canvas>
   <div class="signal-legend"><span><i class="signal-dot"></i>Latência HTTPS (ms)</span><span>— Sem resposta = falha da sonda</span></div>
-  <p class="signal-note" id="ilsSignalChartCaption">O gráfico será preenchido após executar o teste. São mostradas as últimas 30 sondas da sessão.</p>
+  <p class="signal-note" id="ilsSignalChartCaption">O gráfico será preenchido após executar o teste. Janela: últimas 30 sondas salvas neste aparelho.</p>
  </div>
  <p class="signal-note">Método: tempo observado no navegador entre o início da requisição e sua conclusão. Inclui fatores de DNS/TLS/servidor e não equivale a ping ICMP nem a jitter RTP. Falhas podem ocorrer por bloqueio, CORS, rede ou indisponibilidade do destino. A porcentagem é a taxa de falhas destas sondas, não perda de pacotes IP medida no enlace.</p>
  <p class="signal-note" id="ilsSignalRssiNote">RSSI/dBm e sua variação só são exibidos quando houver leituras nativas Android válidas.</p>
@@ -888,7 +890,12 @@ input,select,textarea{font-size:14px;min-height:44px}
    <label>Município / abrangência<input id="repArea" type="text" placeholder="Ex.: Município e distritos atendidos"></label>
    <label>Período do levantamento<input id="repPeriod" type="text" placeholder="Ex.: 01 a 15/12/2026"></label>
    <label class="wide">Objetivo<input id="repObjective" type="text" placeholder="Ex.: Inventário de conectividade das escolas para adesão a programa federal"></label>
+   <label>Período do relatório<select id="repFilterPeriod"><option value="hoje" selected>Hoje</option><option value="7dias">Últimos 7 dias</option><option value="30dias">Últimos 30 dias</option><option value="tudo">Todo o histórico</option><option value="custom">Período personalizado</option></select></label>
+   <label>Caso do relatório<select id="repFilterCase"><option value="todos" selected>Todos os casos e sem vínculo</option><option value="sem-vinculo">Somente sem vínculo com caso</option></select></label>
+   <label>Início (personalizado)<input id="repFilterFrom" type="date"></label>
+   <label>Fim (personalizado)<input id="repFilterTo" type="date"></label>
   </div>
+  <p class="micro">O filtro vale para resumo, medições, verificações, IQC-ILS e Signal Intelligence do relatório. Medição sem vínculo continua sem vínculo — nenhum vínculo é presumido. O relatório declara o filtro usado e quantas medições ficaram fora.</p>
   <div class="form-actions">
    <button class="btn btn-primary" id="repGenerate" type="button">Gerar relatório executivo</button>
    <button class="btn btn-ghost" id="repPrint" type="button">Imprimir / salvar em PDF</button>
@@ -933,16 +940,17 @@ input,select,textarea{font-size:14px;min-height:44px}
 <section class="view" id="view-about">
       <div class="section-head"><div><span class="eyebrow">DOCUMENTAÇÃO</span><h2>Sobre o ILS</h2></div></div>
       <div class="panel prose"><h3>Objetivo original</h3><blockquote>“Desenvolver um gerador de Internet gratuita, através de sinal livre de satélite.”</blockquote><p>O ILS investiga a viabilidade dessa ideia por meio de dados orbitais, documentação de radiofrequência e identificação de alternativas de conectividade gratuita e autorizada. O software não gera sinal de satélite nem desbloqueia redes privadas.</p><h3>Fontes técnicas</h3><ul><li><a href="https://celestrak.org/" target="_blank" rel="noopener">CelesTrak — dados orbitais</a></li><li><a href="https://www.gov.br/anatel/pt-br" target="_blank" rel="noopener">Anatel — regulamentação e satélites</a></li><li><a href="https://www.gov.br/mcom/pt-br" target="_blank" rel="noopener">Ministério das Comunicações — programas de conectividade</a></li><li><a href="https://www.n2yo.com/" target="_blank" rel="noopener">N2YO — referência complementar de rastreamento</a></li></ul><h3>Privacidade e armazenamento</h3><p>Os dados do ILS ficam no armazenamento local deste navegador e não são enviados a servidor próprio. Serviços externos recebem somente o necessário para cada função: OpenStreetMap/Overpass recebe uma coordenada arredondada (grade de cerca de 300 m) na busca de Wi-Fi mapeado; o mapa recebe os blocos da área exibida; CelesTrak recebe o pedido de dados orbitais; Google/Cloudflare recebem as sondas de latência; o Observatório consulta agregados no Supabase; e o Google Maps só recebe o destino se você abrir “Como chegar”. Como em qualquer site, esses serviços veem o endereço IP da conexão. Use “Dados e backup” para exportar ou apagar tudo.</p><h3>Suporte e atualizações</h3>
-<p>Versão instalada: <strong>ILS 7.9.2</strong>. Quando uma nova versão for publicada no mesmo endereço, o ILS avisa nesta tela e oferece atualizar sem apagar seus dados locais. Antes de atualizar, exporte um backup em “Dados e backup”.</p>
+<p>Versão instalada: <strong>ILS 7.9.3</strong>. Quando uma nova versão for publicada no mesmo endereço, o ILS avisa nesta tela e oferece atualizar sem apagar seus dados locais. Antes de atualizar, exporte um backup em “Dados e backup”.</p>
 <div class="field-actions">
  <button type="button" class="btn btn-primary" id="checkUpdate">Verificar atualização</button>
  <button type="button" class="btn btn-ghost" id="supportReport">Exportar relatório de suporte</button>
  <button type="button" class="btn btn-ghost" id="onboardingReopen">Ver o guia de 60 segundos</button>
- <a class="btn btn-ghost" href="mailto:onsite.limavirtual@gmail.com?subject=Suporte%20ILS%207.9.2">Falar com o suporte</a>
+ <a class="btn btn-ghost" href="mailto:onsite.limavirtual@gmail.com?subject=Suporte%20ILS%207.9.3">Falar com o suporte</a>
 </div>
 <p class="micro">O relatório de suporte contém versão, navegador, modo de uso, quantidade de registros locais e últimos erros técnicos. Não contém conteúdo dos seus casos, coordenadas, senhas ou tokens. Confira o arquivo antes de enviar.</p>
 <h3>Histórico de versões</h3>
 <ul>
+<li><strong>7.9.3</strong> — relatório de percurso: filtro por período e caso (com contagem do que ficou fora), resumo do percurso com episódios de interrupção e conclusão, IQC-ILS e Signal Intelligence no relatório, estatísticas de sonda com janela rotulada e correções de impressão (sem quebra de palavra, limiar do Observatório e SHA-256 junto da integridade).</li>
 <li><strong>7.9.2</strong> — correção de impressão: relatório executivo, casos e licenças imprimem/salvam em PDF com conteúdo (sem páginas em branco no Android), tabelas cabendo no A4 e limpeza da marca de impressão só após a prévia.</li>
 <li><strong>7.9.1</strong> — correção de evidência: “antes” e “depois” precisam ser medições distintas (a mesma medição dos dois lados não fecha caso nem conta como evidência completa) e mensagem clara quando o limite de e-mails do projeto bloqueia o link de acesso.</li>
 <li><strong>7.9.0</strong> — confiança e operação: cache próprio da busca Wi-Fi com resultado salvo rotulado quando as fontes públicas caem, importação de telemetria do provedor por CSV e conta institucional opcional com sincronização (dormente até configurar projeto Supabase dedicado).</li>
@@ -965,7 +973,7 @@ input,select,textarea{font-size:14px;min-height:44px}
     </section>
     
 <section class="view" id="view-business">
-  <div class="section-head"><div><span class="eyebrow">ILS 7.9.2 · OPERAÇÃO E MONETIZAÇÃO</span><h2>Negócios e licenças</h2><p class="muted">Gestão local demonstrativa do modelo de licenciamento de uso.</p></div><span class="tag tag-green">Licença de uso · não venda</span></div>
+  <div class="section-head"><div><span class="eyebrow">ILS 7.9.3 · OPERAÇÃO E MONETIZAÇÃO</span><h2>Negócios e licenças</h2><p class="muted">Gestão local demonstrativa do modelo de licenciamento de uso.</p></div><span class="tag tag-green">Licença de uso · não venda</span></div>
   <div class="business-note"><strong>Modo de demonstração:</strong> os registros abaixo ficam somente neste navegador. Não existe autenticação administrativa, cobrança, validação criptográfica, sincronização ou emissão fiscal nesta versão. Não utilize este painel como mecanismo seguro de controle de licenças pagas.</div>
   <div class="business-grid">
     <div class="business-stat"><small>Licenças cadastradas neste dispositivo</small><strong id="bizTotal">0</strong><span class="micro">Registros locais</span></div>
@@ -1167,7 +1175,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 </section>
 
 <section class="view" id="view-legal">
-  <div class="section-head"><div><span class="eyebrow">INFORMAÇÕES LEGAIS · ILS 7.9.2</span><h2>Termos de uso e Política de Privacidade</h2><p class="muted">Versão 1.1 dos termos, vigente desde 21/12/2026. Minuta operacional: revisão jurídica e preenchimento dos dados fiscais reais são necessários antes da oferta comercial.</p></div></div>
+  <div class="section-head"><div><span class="eyebrow">INFORMAÇÕES LEGAIS · ILS 7.9.3</span><h2>Termos de uso e Política de Privacidade</h2><p class="muted">Versão 1.1 dos termos, vigente desde 21/12/2026. Minuta operacional: revisão jurídica e preenchimento dos dados fiscais reais são necessários antes da oferta comercial.</p></div></div>
   <div class="panel prose legal-panel">
     <h3>Identificação e propriedade intelectual</h3>
     <p><strong>ILS — Inteligência de Conectividade</strong><br><strong>Responsável indicado nesta fase:</strong> Nailson Lima · Pessoa Física<br><strong>Contato:</strong> <a href="mailto:onsite.limavirtual@gmail.com">onsite.limavirtual@gmail.com</a><br><strong>Direitos autorais:</strong> © 2026 Nailson Lima. Todos os direitos reservados.</p>
@@ -1212,7 +1220,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 #view-observatory table{width:100%;border-collapse:collapse;min-width:650px}
 #view-observatory th,#view-observatory td{padding:10px;border-bottom:1px solid var(--border,#dce3ec);text-align:left}
 </style>
-<div class="section-head"><div><span class="eyebrow">ILS 7.9.2 · INTELIGÊNCIA NACIONAL</span><h2>Observatório Nacional de Conectividade</h2><p class="muted">Indicadores públicos agregados do backend compartilhado Painel Lima Virtual.</p></div><div class="form-actions"><button class="btn btn-primary" id="obsRefresh" type="button">↻ Atualizar dados</button><button class="btn btn-ghost" id="obsExport" type="button">Exportar CSV agregado</button></div></div>
+<div class="section-head"><div><span class="eyebrow">ILS 7.9.3 · INTELIGÊNCIA NACIONAL</span><h2>Observatório Nacional de Conectividade</h2><p class="muted">Indicadores públicos agregados do backend compartilhado Painel Lima Virtual.</p></div><div class="form-actions"><button class="btn btn-primary" id="obsRefresh" type="button">↻ Atualizar dados</button><button class="btn btn-ghost" id="obsExport" type="button">Exportar CSV agregado</button></div></div>
 <div class="notice"><strong>Privacidade e transparência</strong><span>Este painel consulta exclusivamente uma função pública de agregação. Não recebe identificadores de usuários, coordenadas individuais, registros brutos ou localidades abaixo do limite mínimo de cinco participantes distintos por grupo. Os dados disponíveis podem estar vazios até que haja amostra suficiente.</span></div>
 <div id="obsApiStatus" class="result-box" role="status" aria-live="polite">Aguardando consulta ao backend compartilhado…</div>
 <div class="obs-controls"><label>Período<select id="obsFilterPeriod"><option value="all">Todo o histórico agregado</option><option value="1">Últimas 24 horas</option><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option></select></label></div>
@@ -1224,7 +1232,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 <div class="panel" style="margin-top:14px"><h3>Limites da evidência</h3><p>O backend atualmente publica somente grupos com pelo menos cinco participantes distintos. Os dados existentes podem não alcançar esse limiar; nesse caso, a resposta vazia é comportamento esperado de proteção de privacidade, e não falha de conexão. Latência agregada não equivale a ping ICMP nem a teste de velocidade. UF, tipo de rede e categoria dependem do preenchimento válido na origem.</p></div>
 </section>
 <footer>
-  <span>© 2026 Nailson Lima · ILS 7.9.2 · Todos os direitos reservados.</span>
+  <span>© 2026 Nailson Lima · ILS 7.9.3 · Todos os direitos reservados.</span>
   <span><a href="#/legal" data-goto="legal">Termos de uso e Política de Privacidade</a> · <a href="mailto:onsite.limavirtual@gmail.com">onsite.limavirtual@gmail.com</a></span>
 </footer>
   
@@ -1235,7 +1243,7 @@ input,select,textarea{font-size:14px;min-height:44px}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-/* ILS 7.9.2 — impressão: marca o destino no corpo da página, imprime e só limpa no
+/* ILS 7.9.3 — impressão: marca o destino no corpo da página, imprime e só limpa no
    afterprint (no Android a prévia captura depois do window.print()).
    Fallback: mudança do matchMedia print e teto de segurança de 60 s. */
 window.ilsPrintWithClass=function(cls,cleanup){
@@ -1275,7 +1283,7 @@ const satelliteLibraryReady = (async () => {
       }
       window.satellite = mod;
       window.ILS_ORBITAL_DIAGNOSTIC = {
-        status: "ready", version: "7.9.2", provider: url,
+        status: "ready", version: "7.9.3", provider: url,
         loadedAt: new Date().toISOString()
       };
       return mod;
@@ -1290,7 +1298,7 @@ const satelliteLibraryReady = (async () => {
     ? "A página foi aberta como arquivo local (file/content://). O navegador pode bloquear módulos ESM externos. Publique/abra o ILS por HTTPS (GitHub Pages) ou localhost e tente novamente."
     : "Não foi possível carregar satellite.js 7.2.0 pelo provedor fixado. Verifique rede, DNS, bloqueador de conteúdo e política CORS.";
   window.ILS_ORBITAL_DIAGNOSTIC = {
-    status: "error", version: "7.9.2", protocol: location.protocol,
+    status: "error", version: "7.9.3", protocol: location.protocol,
     origin: location.origin, message, failures, checkedAt: new Date().toISOString()
   };
   console.error("Diagnóstico de carregamento orbital:", window.ILS_ORBITAL_DIAGNOSTIC);
@@ -1469,7 +1477,7 @@ $("#testNetworkQuality")?.addEventListener("click",testBasicLatency);
   $s("ilsSigJitter").textContent=fmt(diffs.length?diffs.reduce((a,b)=>a+b,0)/diffs.length:null);
   $s("ilsSigLoss").textContent=samples.length?`${(fails/samples.length*100).toFixed(1)}% (${fails}/${samples.length})`:"—";
   $s("ilsSigMinMax").textContent=vals.length?`${Math.min(...vals).toFixed(1)} / ${Math.max(...vals).toFixed(1)} ms`:"—";
-  $s("ilsSignalChartCaption").textContent=`${samples.length} sondas no histórico local · ${vals.length} respostas · ${fails} falhas. Estatísticas calculadas somente sobre as sondas desta sessão/histórico.`;
+  $s("ilsSignalChartCaption").textContent=`Janela das últimas ${samples.length} sondas salvas neste aparelho (máx. 30) · ${vals.length} respostas · ${fails} falhas. Média, mediana, P95 e jitter são recalculados a cada sonda e usam só as respostas: se as sondas novas falharem, esses valores não mudam — quem muda é a taxa de falhas. Não confundir com a disponibilidade do IQC-ILS, que usa outra janela (coletas salvas do SD-WAN/Android).`;
   draw();try{localStorage.setItem(KEY,JSON.stringify(samples.slice(-30)));}catch(_){}
  }
  window.addEventListener("resize",()=>{if($s("ilsSignalChart"))draw();},{passive:true});
@@ -1495,7 +1503,7 @@ $("#testNetworkQuality")?.addEventListener("click",testBasicLatency);
   for(let i=0;i<10;i++){
    status.textContent=`Sonda ${i+1}/10…`;const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),4500),t=performance.now();let ms=null,err="";
    try{await fetch(urls[i%urls.length],{mode:"no-cors",cache:"no-store",signal:controller.signal});ms=Math.round((performance.now()-t)*10)/10;}catch(e){err=e?.name||"falha";}finally{clearTimeout(timer);}
-   samples.push({index:i+1,at:new Date().toISOString(),ms,error:err});render();
+   samples.push({index:i+1,at:new Date().toISOString(),ms,error:err});samples=samples.slice(-30);render();
   }
   status.textContent="Teste concluído.";btn.disabled=false;
    try{const ok=samples.slice(-10).filter(x=>Number.isFinite(x.ms)),vals=ok.map(x=>x.ms);
@@ -1505,7 +1513,7 @@ $("#testNetworkQuality")?.addEventListener("click",testBasicLatency);
  $s("ilsSignalCsv")?.addEventListener("click",()=>{if(!samples.length){$s("ilsSignalStatus").textContent="Execute um teste antes de exportar.";return;}
   const rows=[["sonda","data_hora_UTC","latencia_ms","resultado"],...samples.map((x,i)=>[i+1,x.at,x.ms??"",x.ms===null?(x.error||"falha"):"ok"])];
   const csv="\uFEFF"+rows.map(r=>r.map(csvCell).join(";")).join("\r\n");
-  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ILS_Signal_Intelligence_7.9.2.csv";a.click();URL.revokeObjectURL(url);
+  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="ILS_Signal_Intelligence_7.9.3.csv";a.click();URL.revokeObjectURL(url);
  });
  window.addEventListener("resize",draw);render();
 })();
@@ -1556,7 +1564,7 @@ function renderMeasureHistory(){
  }).join("");
 }
 document.getElementById("measureExport")?.addEventListener("click",()=>{
- downloadFile("ils-medicoes-7.9.2.json",JSON.stringify({application:"ILS",version:"7.9.2",schema:"ils.measurement.v1",exportedAt:new Date().toISOString(),measurements:ilsMeasures()},null,2),"application/json");
+ downloadFile("ils-medicoes-7.9.3.json",JSON.stringify({application:"ILS",version:"7.9.3",schema:"ils.measurement.v1",exportedAt:new Date().toISOString(),measurements:ilsMeasures()},null,2),"application/json");
 });
 let throughputAbort=null;
 async function measureThroughput(){
@@ -1652,7 +1660,7 @@ async function scanWifiNetworks(){
 document.getElementById("scanWifiNetworks")?.addEventListener("click",scanWifiNetworks);
 document.getElementById("wifiScanExport")?.addEventListener("click",()=>{
  if(!lastWifiScan)return;
- downloadFile("ils-varredura-wifi-7.9.2.json",JSON.stringify({application:"ILS",version:"7.9.2",note:"BSSID mascarado; leitura local do aparelho.",...lastWifiScan},null,2),"application/json");
+ downloadFile("ils-varredura-wifi-7.9.3.json",JSON.stringify({application:"ILS",version:"7.9.3",note:"BSSID mascarado; leitura local do aparelho.",...lastWifiScan},null,2),"application/json");
 });
 
 function tick(){const d=new Date();$("#clock").textContent=d.toLocaleTimeString("pt-BR");}tick();setInterval(tick,1000);
@@ -1964,17 +1972,17 @@ function downloadFile(name,content,type){
  const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 $("#exportJson")?.addEventListener("click",()=>{
- const saved=readProject(),payload={product:"ILS",version:"7.9.2",generatedAt:new Date().toISOString(),savedProject:saved,localOpportunities:state.opportunities,limitations:["Relatório não comprova cobertura nem acesso gratuito","Dados fornecidos pelo usuário não foram verificados externamente","Nenhum teste físico satelital é executado pelo relatório"]};
- downloadFile("ils-relatorio-7.9.2.json",JSON.stringify(payload,null,2),"application/json");
+ const saved=readProject(),payload={product:"ILS",version:"7.9.3",generatedAt:new Date().toISOString(),savedProject:saved,localOpportunities:state.opportunities,limitations:["Relatório não comprova cobertura nem acesso gratuito","Dados fornecidos pelo usuário não foram verificados externamente","Nenhum teste físico satelital é executado pelo relatório"]};
+ downloadFile("ils-relatorio-7.9.3.json",JSON.stringify(payload,null,2),"application/json");
 });
 $("#exportCsv")?.addEventListener("click",()=>{
  const saved=readProject();if(!saved){toast("Salve primeiro uma avaliação de viabilidade.");return;}
  const r=evaluateProject(saved.project),rows=[["Requisito","Situação","Detalhe"],...r.checks.map(c=>[c.label,c.ok?"Confirmado":c.block?"Bloqueio":"Pendente",c.detail])];
  const csv=rows.map(row=>row.map(csvCell).join(";")).join("\r\n");
- downloadFile("ils-checklist-7.9.2.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
+ downloadFile("ils-checklist-7.9.3.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
 });
 $("#showValidation")?.addEventListener("click",()=>{
- $("#validation-report").innerHTML=`<h3>Quadro de validação ILS 7.9.2</h3><table class="report-table"><tbody>
+ $("#validation-report").innerHTML=`<h3>Quadro de validação ILS 7.9.3</h3><table class="report-table"><tbody>
  <tr><td>Interface PWA e navegação</td><td>Implementada; validar em hospedagem</td></tr>
  <tr><td>Catálogo OMM JSON CelesTrak</td><td>Consulta externa; teste ao vivo pendente</td></tr>
  <tr><td>Mapa e propagação orbital</td><td>Estimativa implementada; comparação independente pendente</td></tr>
@@ -1993,7 +2001,7 @@ if(priorProject?.project){
 }
 
 
-const ILS_VERSION="7.9.2";
+const ILS_VERSION="7.9.3";
 const ILS_BACKUP_VERSION=2;
 function ilsLocalKeys(){const keys=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^ils/i.test(k)&&k!=="ils-sync-config-v1"&&k!=="ils-sync-session-v1")keys.push(k);}}catch(_){}return keys.sort();}
 function localBackupPayload(){
@@ -2168,8 +2176,8 @@ document.getElementById("supportReport")?.addEventListener("click",()=>{
  let counts={},errors=[];
  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&/^ils/i.test(k))counts[k]=(localStorage.getItem(k)||"").length;}}catch(_){}
  try{errors=JSON.parse(localStorage.getItem("ils-error-log-v1")||"[]");}catch(_){}
- downloadFile("ils-relatorio-suporte-7.9.2.json",JSON.stringify({
-  application:"ILS",version:"7.9.2",generatedAt:new Date().toISOString(),
+ downloadFile("ils-relatorio-suporte-7.9.3.json",JSON.stringify({
+  application:"ILS",version:"7.9.3",generatedAt:new Date().toISOString(),
   note:"Sem conteúdo de casos, coordenadas, senhas ou tokens. Confira antes de enviar.",
   userAgent:navigator.userAgent,language:navigator.language,online:navigator.onLine,
   mode:(()=>{try{return localStorage.getItem("ils-mode-v1")}catch{return null}})(),
@@ -2238,7 +2246,7 @@ document.getElementById("caseClear")?.addEventListener("click",()=>{
 document.getElementById("caseRefresh")?.addEventListener("click",renderCases);
 document.getElementById("caseExport")?.addEventListener("click",()=>{
  const items=readCases();if(!items.length){toast("Não há registros para exportar.");return;}
- downloadFile("ils-relatorios-conectividade-7.9.2.json",JSON.stringify({application:"ILS",version:"7.9.2",exportedAt:new Date().toISOString(),records:items.map(c=>({case:c,analysis:analyzeCase(c)})),limitations:["Informações declaradas pelo usuário não foram verificadas","Não há confirmação automática de cobertura ou elegibilidade","Relatório é triagem preliminar e não substitui avaliação técnica"]},null,2),"application/json");
+ downloadFile("ils-relatorios-conectividade-7.9.3.json",JSON.stringify({application:"ILS",version:"7.9.3",exportedAt:new Date().toISOString(),records:items.map(c=>({case:c,analysis:analyzeCase(c)})),limitations:["Informações declaradas pelo usuário não foram verificadas","Não há confirmação automática de cobertura ou elegibilidade","Relatório é triagem preliminar e não substitui avaliação técnica"]},null,2),"application/json");
 });
 document.getElementById("casePrint")?.addEventListener("click",()=>{
  const items=readCases();if(!items.length){toast("Não há registros para imprimir.");return;}
@@ -2603,7 +2611,7 @@ document.addEventListener('click',e=>{
  refreshWifiFieldExportBtn();renderPublicWifiResults();
 });
 document.getElementById('wifiFieldExport')?.addEventListener('click',()=>{
- downloadFile('ils-verificacoes-campo-wifi-7.9.2.json',JSON.stringify({application:'ILS',version:'7.9.2',exportedAt:new Date().toISOString(),note:'Verificações locais do usuário; não publicadas no OpenStreetMap.',checks:wifiFieldChecks()},null,2),'application/json');
+ downloadFile('ils-verificacoes-campo-wifi-7.9.3.json',JSON.stringify({application:'ILS',version:'7.9.3',exportedAt:new Date().toISOString(),note:'Verificações locais do usuário; não publicadas no OpenStreetMap.',checks:wifiFieldChecks()},null,2),'application/json');
 });
 refreshWifiLastBtn();refreshWifiFieldExportBtn();
 ['publicWifiType','publicWifiAccess','publicWifiSort'].forEach(id=>document.getElementById(id)?.addEventListener('change',renderPublicWifiResults));
@@ -2632,7 +2640,7 @@ document.getElementById("licPlan")?.addEventListener("change",e=>{const v={Livre
 document.getElementById("licenseForm")?.addEventListener("submit",e=>{e.preventDefault();const row={id:"lic-"+Date.now(),name:document.getElementById("licName").value.trim(),email:document.getElementById("licEmail").value.trim(),plan:document.getElementById("licPlan").value,value:Number(document.getElementById("licValue").value||0),start:licStart.value,end:licEnd.value,notes:document.getElementById("licNotes").value.trim(),createdAt:new Date().toISOString()};if(!row.name||!row.email||!row.start||!row.end||row.end<row.start){toast("Confira os dados e o período da licença.");return}const rows=readIlsLicenses();rows.push(row);if(saveIlsLicenses(rows)){e.target.reset();const d=new Date();licStart.value=d.toISOString().slice(0,10);d.setDate(d.getDate()+30);licEnd.value=d.toISOString().slice(0,10);document.getElementById("licValue").value="9.90";renderIlsLicenses();toast("Registro local criado. Pagamento não foi verificado.")}});
 document.getElementById("licenseRows")?.addEventListener("click",e=>{const b=e.target.closest("[data-lic-delete]");if(!b)return;if(confirm("Excluir este registro local?")){saveIlsLicenses(readIlsLicenses().filter(x=>x.id!==b.dataset.licDelete));renderIlsLicenses()}});
 document.getElementById("refreshLicenses")?.addEventListener("click",renderIlsLicenses);
-document.getElementById("exportLicenses")?.addEventListener("click",()=>{const rows=readIlsLicenses();downloadFile("ils-registro-local-licencas-7.9.2.json",JSON.stringify({application:"ILS 7.9.2",exportedAt:new Date().toISOString(),mode:"local-demonstration-only",paymentVerified:false,licenses:rows},null,2),"application/json")});
+document.getElementById("exportLicenses")?.addEventListener("click",()=>{const rows=readIlsLicenses();downloadFile("ils-registro-local-licencas-7.9.3.json",JSON.stringify({application:"ILS 7.9.3",exportedAt:new Date().toISOString(),mode:"local-demonstration-only",paymentVerified:false,licenses:rows},null,2),"application/json")});
 document.getElementById("printLicenses")?.addEventListener("click",()=>{renderIlsLicenses();window.ilsPrintWithClass("ils-print-licenses")});
 
 /* ILS 7.6.4 — módulos Remote e Impact: registros locais transparentes, sem alegação de validação automática. */
@@ -2663,7 +2671,7 @@ document.getElementById("printLicenses")?.addEventListener("click",()=>{renderIl
   $("remoteResult").innerHTML='<h4>'+safe(r.level)+'</h4><ul>'+rec.map(x=>'<li>'+safe(x)+'</li>').join("")+'</ul><p><strong>Próxima etapa:</strong> visita técnica, medições georreferenciadas, confirmação de fornecedores e estimativa de custo.</p><p class="micro">Resultado preliminar baseado nos dados informados; não é previsão de cobertura nem projeto executivo.</p>';
   const rows=read(REMOTE);rows.push(r);if(write(REMOTE,rows)){renderRemote();toast("Diagnóstico salvo neste dispositivo.");}
  });
- $("remoteExport")?.addEventListener("click",()=>downloadFile("ils-diagnosticos-remotos-7.9.2.json",JSON.stringify({exportedAt:new Date().toISOString(),records:read(REMOTE)},null,2),"application/json"));
+ $("remoteExport")?.addEventListener("click",()=>downloadFile("ils-diagnosticos-remotos-7.9.3.json",JSON.stringify({exportedAt:new Date().toISOString(),records:read(REMOTE)},null,2),"application/json"));
  function renderImpact(){
   const rows=read(IMPACT),verified=rows.filter(r=>r.verified==="yes"),people=verified.reduce((a,r)=>a+r.people,0);
   if($("impactCount"))$("impactCount").textContent=rows.length;
@@ -2683,7 +2691,7 @@ document.getElementById("printLicenses")?.addEventListener("click",()=>{renderIl
  $("impactExport")?.addEventListener("click",()=>{
   const rows=read(IMPACT),cols=["name","action","beforeDate","afterDate","downBefore","downAfter","upBefore","upAfter","pingBefore","pingAfter","people","verified","evidence"];
   const csv=[cols.join(";"),...rows.map(r=>cols.map(k=>csvCell(r[k])).join(";"))].join("\n");
-  downloadFile("ils-impacto-7.9.2.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
+  downloadFile("ils-impacto-7.9.3.csv","\uFEFF"+csv,"text/csv;charset=utf-8");
  });
  renderRemote();renderImpact();
 })();
@@ -2795,9 +2803,9 @@ document.getElementById("printLicenses")?.addEventListener("click",()=>{renderIl
   set("iqcScore",score===null?"—":score+"/100");set("iqcClass",cls);set("iqcAvailability",availability.toFixed(1)+"%");set("iqcLatency",avg===null?"—":avg.toFixed(1)+" ms");set("iqcConfidence","Confiança "+confidence+" · "+probes.length+" sondas");
   $("iqcChart").innerHTML=parts.map(x=>'<div class="iqc-row"><span>'+x.label+'</span><div class="iqc-track"><div class="iqc-fill" style="width:'+Math.max(0,Math.min(100,x.value)).toFixed(1)+'%"></div></div><span class="iqc-value">'+Math.round(x.value)+'</span></div>').join("");
   const history=readHistory(),latestAt=rows.length?String(rows[rows.length-1].timestamp||""):"";
-  if(score!==null&&latestAt&&!history.some(h=>h.sourceTimestamp===latestAt)){history.push({at:new Date().toISOString(),sourceTimestamp:latestAt,score,availability:Math.round(availability),latency:avg===null?null:Math.round(avg),confidence});try{localStorage.setItem(historyKey,JSON.stringify(history.slice(-100)));}catch{}}
+  if(score!==null&&latestAt&&!history.some(h=>h.sourceTimestamp===latestAt)){history.push({at:new Date().toISOString(),sourceTimestamp:latestAt,score,availability:Math.round(availability*10)/10,latency:avg===null?null:Math.round(avg*10)/10,stability:stability===null?null:Math.round(stability),probes:probes.length,confidence});try{localStorage.setItem(historyKey,JSON.stringify(history.slice(-100)));}catch{}}
   drawHistory(readHistory());
-  $("iqcMethod").textContent="Cálculo experimental: disponibilidade observada (40%), latência do navegador (35%) e estabilidade por desvio absoluto mediano (25%). Pesos redistribuídos quando um componente não tem amostras válidas. Amostras: "+probes.length+"; requisições concluídas: "+good.length+"; latências válidas: "+latencies.length+". Confiança "+confidence.toLowerCase()+". Não é certificação ITU, SLA nem medição IP. Sondas no-cors não validam status/conteúdo HTTP. Falhas não são perda de pacotes.";
+  $("iqcMethod").textContent="Cálculo experimental: disponibilidade observada (40%), latência do navegador (35%) e estabilidade por desvio absoluto mediano (25%). Pesos redistribuídos quando um componente não tem amostras válidas. Amostras: "+probes.length+"; requisições concluídas: "+good.length+"; latências válidas: "+latencies.length+". Confiança "+confidence.toLowerCase()+". Não é certificação ITU, SLA nem medição IP. Sondas no-cors não validam status/conteúdo HTTP. Falhas não são perda de pacotes. A disponibilidade do IQC usa as coletas salvas desta tela (janela acumulada), diferente da janela das últimas 30 sondas do Signal Intelligence — por isso os dois podem divergir no mesmo momento.";
  }
 
  function nativeSnapshot(){try{if(!window.IlsAndroid||typeof window.IlsAndroid.getSnapshot!=="function"){$("sdwanTermuxStatus").textContent="Ponte Android não detectada. Navegador em modo limitado; dados de rádio dependem do aplicativo Android integrado.";return null;}const d=JSON.parse(window.IlsAndroid.getSnapshot());$("sdwanTermuxStatus").textContent=d.available?"Ponte Android conectada · leitura local ativa.":(d.message||"Ponte disponível, mas sem dados suficientes.");return d;}catch(e){$("sdwanTermuxStatus").textContent="Falha na ponte Android: "+e.message;return null;}}
@@ -2860,12 +2868,12 @@ function siRender(){const el=document.getElementById("si-result");if(!el)return;
 function siRead(){try{const x=JSON.parse(localStorage.getItem(SI_KEY)||"[]");return Array.isArray(x)?x:[];}catch{return[];}}
 document.getElementById("si-analyze")?.addEventListener("click",siRender);
 document.getElementById("si-save")?.addEventListener("click",()=>{const a=siRender();if(!a)return;const rows=siRead();rows.push(a);try{localStorage.setItem(SI_KEY,JSON.stringify(rows.slice(-500)));toast("Avaliação satelital salva neste dispositivo.");}catch(e){toast("Não foi possível salvar: armazenamento cheio.");}});
-document.getElementById("si-export")?.addEventListener("click",()=>{const rows=siRead();const blob=new Blob([JSON.stringify({application:"ILS",module:"Satellite Intelligence",version:"7.9.2",exportedAt:new Date().toISOString(),records:rows},null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="ils-satellite-intelligence.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
+document.getElementById("si-export")?.addEventListener("click",()=>{const rows=siRead();const blob=new Blob([JSON.stringify({application:"ILS",module:"Satellite Intelligence",version:"7.9.3",exportedAt:new Date().toISOString(),records:rows},null,2)],{type:"application/json"});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="ils-satellite-intelligence.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
 
 // ILS 7.6.4 — registro local e limitado de erros para auditoria; não envia dados à rede.
 (function ilsLocalErrorAudit(){
  const KEY='ils-local-error-audit-v1';
- function record(entry){try{const rows=JSON.parse(localStorage.getItem(KEY)||'[]');rows.push({...entry,at:new Date().toISOString(),page:location.pathname,version:'7.9.2'});localStorage.setItem(KEY,JSON.stringify(rows.slice(-40)));}catch(_){/* armazenamento indisponível: não interromper a aplicação */}}
+ function record(entry){try{const rows=JSON.parse(localStorage.getItem(KEY)||'[]');rows.push({...entry,at:new Date().toISOString(),page:location.pathname,version:'7.9.3'});localStorage.setItem(KEY,JSON.stringify(rows.slice(-40)));}catch(_){/* armazenamento indisponível: não interromper a aplicação */}}
  window.addEventListener('error',e=>record({type:'error',message:String(e.message||'Erro JavaScript'),source:String(e.filename||''),line:Number(e.lineno||0),column:Number(e.colno||0)}));
  window.addEventListener('unhandledrejection',e=>record({type:'unhandledrejection',message:String(e.reason?.message||e.reason||'Promise rejeitada')}));
  window.ILS_getLocalErrorAudit=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}};
@@ -3326,18 +3334,81 @@ refresh();
    for(const[k,id]of Object.entries(fields)){const el=document.getElementById(id);if(el&&m[k])el.value=m[k];}
   }catch(_){}
  }
+ function reportFilter(){
+  const period=document.getElementById("repFilterPeriod")?.value||"hoje";
+  const caseSel=document.getElementById("repFilterCase")?.value||"todos";
+  const now=new Date();let from=null,to=null,label="";
+  const startOfDay=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x;};
+  if(period==="hoje"){from=startOfDay(now);to=new Date(now.getTime()+86400000);label="Hoje ("+now.toLocaleDateString("pt-BR")+")";}
+  else if(period==="7dias"){from=new Date(now.getTime()-7*86400000);to=new Date(now.getTime()+86400000);label="Últimos 7 dias";}
+  else if(period==="30dias"){from=new Date(now.getTime()-30*86400000);to=new Date(now.getTime()+86400000);label="Últimos 30 dias";}
+  else if(period==="custom"){
+   const f=document.getElementById("repFilterFrom")?.value,t=document.getElementById("repFilterTo")?.value;
+   from=f?new Date(f+"T00:00:00"):null;to=t?new Date(t+"T23:59:59.999"):null;
+   label="Período personalizado"+(f||t?" ("+(f?new Date(f+"T12:00:00").toLocaleDateString("pt-BR"):"…")+" a "+(t?new Date(t+"T12:00:00").toLocaleDateString("pt-BR"):"…")+")":" (sem datas — todo o histórico)");
+  } else label="Todo o histórico salvo neste aparelho";
+  return {period,caseSel,from:from?from.toISOString():null,to:to?to.toISOString():null,periodLabel:label};
+ }
+ function inPeriod(iso,f){
+  if(!f.from&&!f.to)return true;
+  const t=Date.parse(iso||"");if(!Number.isFinite(t))return false;
+  if(f.from&&t<Date.parse(f.from))return false;
+  if(f.to&&t>Date.parse(f.to))return false;
+  return true;
+ }
+ function routeSummary(measures){
+  const rows=measures.slice().sort((a,b)=>String(a.at).localeCompare(String(b.at)));
+  const lat=rows.filter(x=>x.type==="latency"),thr=rows.filter(x=>x.type==="throughput"||x.downMbps!==undefined);
+  const medians=lat.map(x=>x.medianMs).filter(Number.isFinite);
+  const p95s=lat.map(x=>x.p95Ms).filter(Number.isFinite);
+  const losses=lat.map(x=>x.lossPct).filter(Number.isFinite);
+  const downs=thr.map(x=>x.downMbps).filter(Number.isFinite),ups=thr.map(x=>x.upMbps).filter(Number.isFinite);
+  const episodes=[];let cur=null;
+  for(const x of lat){
+   if(Number(x.lossPct)>=100){if(!cur)cur={from:x.at,to:x.at,count:0};cur.to=x.at;cur.count++;}
+   else if(cur){episodes.push(cur);cur=null;}
+  }
+  if(cur)episodes.push(cur);
+  const last=rows[rows.length-1]||null;
+  const recovered=!!last&&((last.type==="latency"&&Number(last.lossPct)<100)||(last.downMbps!==undefined&&Number(last.downMbps)>0));
+  let conclusion;
+  if(rows.length<3)conclusion="Dados insuficientes para concluir sobre o percurso: são necessárias pelo menos 3 medições no filtro para resumir interrupção e recuperação.";
+  else if(episodes.length){
+   const total=episodes.reduce((a,e)=>a+e.count,0);
+   conclusion="Houve interrupção registrada no percurso: "+total+" medição(ões) de latência com perda de 100% em "+episodes.length+" episódio(s)"+
+    episodes.map(e=>" ("+new Date(e.from).toLocaleTimeString("pt-BR")+"–"+new Date(e.to).toLocaleTimeString("pt-BR")+", "+e.count+" seguida(s))").join("")+
+    (recovered?". A última medição do filtro já mostra resposta, indicando recuperação ao fim do teste.":". A última medição do filtro ainda não mostra recuperação.")+
+    " O relatório não identifica a causa nem o ponto exato da interrupção.";
+  } else if(losses.some(v=>v>0)||p95s.some(v=>v>=1000)){
+   conclusion="Não houve perda total registrada, mas houve degradação: "+(losses.length?"maior perda de "+Math.max(...losses)+"%":"")+(p95s.length?" e pior p95 de "+Math.max(...p95s).toFixed(1)+" ms":"")+". O relatório não identifica a causa.";
+  } else conclusion="Nas medições do filtro não foi registrada interrupção nem degradação relevante de latência/perda. Isso vale só para a janela e os pontos medidos.";
+  return {count:rows.length,latencyCount:lat.length,throughputCount:thr.length,
+   window:rows.length?{from:rows[0].at,to:rows[rows.length-1].at}:null,
+   bestMedianMs:medians.length?Math.min(...medians):null,worstMedianMs:medians.length?Math.max(...medians):null,
+   worstP95Ms:p95s.length?Math.max(...p95s):null,maxLossPct:losses.length?Math.max(...losses):null,
+   totalLossEpisodes:episodes,
+   minDownMbps:downs.length?Math.min(...downs):null,maxDownMbps:downs.length?Math.max(...downs):null,
+   minUpMbps:ups.length?Math.min(...ups):null,maxUpMbps:ups.length?Math.max(...ups):null,
+   lastMeasurement:last?{at:last.at,type:last.type,lossPct:last.lossPct??null,downMbps:last.downMbps??null,upMbps:last.upMbps??null}:null,
+   recoveredAtEnd:rows.length>=3?recovered:null,conclusion};
+ }
  function collect(){
-  const cases=(typeof readCases==="function"?readCases():[]).map(c=>({case:c,analysis:typeof analyzeCase==="function"?analyzeCase(c):null}));
-  const measures=typeof ilsMeasures==="function"?ilsMeasures():[];
-  const checks=typeof wifiFieldChecks==="function"?Object.entries(wifiFieldChecks()).map(([id,v])=>({id,...v})):[];
+  const filter=reportFilter();
+  const allCases=(typeof readCases==="function"?readCases():[]).map(c=>({case:c,analysis:typeof analyzeCase==="function"?analyzeCase(c):null}));
+  const cases=filter.caseSel==="todos"?allCases:filter.caseSel==="sem-vinculo"?[]:allCases.filter(({case:c})=>String(c.id)===String(filter.caseSel));
+  const caseLabel=filter.caseSel==="todos"?"Todos os casos e medições sem vínculo":filter.caseSel==="sem-vinculo"?"Somente medições sem vínculo com caso":("Caso: "+((cases[0]?.case?.name)||filter.caseSel));
+  const measuresAll=typeof ilsMeasures==="function"?ilsMeasures():[];
+  const measures=measuresAll.filter(x=>inPeriod(x.at,filter)&&(filter.caseSel==="todos"||(filter.caseSel==="sem-vinculo"?!x.caseId:String(x.caseId||"")===String(filter.caseSel))));
+  const checksAll=typeof wifiFieldChecks==="function"?Object.entries(wifiFieldChecks()).map(([id,v])=>({id,...v})):[];
+  const checks=checksAll.filter(c=>inPeriod(c.at,filter));
   const project=typeof readProject==="function"?readProject():null;
   let observatory=null;
   try{observatory=JSON.parse(localStorage.getItem("ils-observatory-cache-v1")||"null");}catch(_){}
   let providerDiagnoses=[];let diagAll={};
   try{const all=JSON.parse(localStorage.getItem("ils-nnc-diagnoses-v1")||"{}");diagAll=all||{};
-   providerDiagnoses=Object.entries(all||{}).filter(([,d])=>d&&d.diagnosis).map(([caseId,d])=>({
+   providerDiagnoses=Object.entries(all||{}).filter(([caseId,d])=>d&&d.diagnosis&&(filter.caseSel==="todos"||String(caseId)===String(filter.caseSel))).map(([caseId,d])=>({
     source_case_id:String(caseId),
-    has_local_case:cases.some(({case:c})=>String(c.id)===String(caseId)),
+    has_local_case:allCases.some(({case:c})=>String(c.id)===String(caseId)),
     probable_cause:d.diagnosis.probable_cause||"",
     confidence:d.diagnosis.confidence||"",
     recommended_action:d.diagnosis.recommended_action||"",
@@ -3347,13 +3418,35 @@ refresh();
     received_at:d.received_at||null,
     package_id:d.package_id||null
    }));}catch(_){providerDiagnoses=[];}
-  const pilotMetrics=window.ILSValue?window.ILSValue.computePilotMetrics(cases.map(x=>x.case),measures,diagAll):null;
-  const measurementLinks={linked:measures.filter(m=>m.caseId).length,unlinked:measures.filter(m=>!m.caseId).length,note:"Medição sem caseId segue sem vínculo; nenhum vínculo é presumido."};
+  const pilotMetrics=window.ILSValue?window.ILSValue.computePilotMetrics(allCases.map(x=>x.case),measuresAll,diagAll):null;
+  const measurementLinks={linked:measures.filter(m=>m.caseId).length,unlinked:measures.filter(m=>!m.caseId).length,totalSaved:measuresAll.length,included:measures.length,excluded:measuresAll.length-measures.length,note:"Medição sem caseId segue sem vínculo; nenhum vínculo é presumido. Contagens de vinculadas/sem vínculo referem-se às medições incluídas no filtro."};
   let providerTelemetry=[];
   try{const tel=JSON.parse(localStorage.getItem("ils-provider-telemetry-v1")||"[]");
-   providerTelemetry=(Array.isArray(tel)?tel:[]).map(t=>({id:t.id,caseId:t.caseId,fileName:t.fileName,importedAt:t.importedAt,
+   providerTelemetry=(Array.isArray(tel)?tel:[]).filter(t=>(filter.caseSel==="todos"||String(t.caseId||"")===String(filter.caseSel))&&inPeriod(t.importedAt,filter)).map(t=>({id:t.id,caseId:t.caseId,fileName:t.fileName,importedAt:t.importedAt,
     source:"telemetria importada do provedor (CSV) — não é medição do ILS",summary:t.summary,rows:t.rows}));}catch(_){providerTelemetry=[];}
-  return {cases,measures,checks,project,observatory,providerDiagnoses,pilotMetrics,measurementLinks,providerTelemetry};
+  let iqcHistory=[];
+  try{const h=JSON.parse(localStorage.getItem("ils635-iqc-history-v1")||"[]");
+   iqcHistory=(Array.isArray(h)?h:[]).filter(x=>inPeriod(x.sourceTimestamp||x.at,filter)).sort((a,b)=>String(a.sourceTimestamp||a.at).localeCompare(String(b.sourceTimestamp||b.at)));}catch(_){iqcHistory=[];}
+  const iqc={history:iqcHistory,last:iqcHistory.length?iqcHistory[iqcHistory.length-1]:null,
+   method:"IQC-ILS experimental: disponibilidade observada (40%), latência do navegador (35%) e estabilidade por desvio absoluto mediano (25%), pesos redistribuídos sem componente válido. Janela das coletas salvas da tela SD-WAN/Android; não é certificação, SLA nem medição IP, e difere da janela do Signal Intelligence."};
+  let signal=null;
+  try{const raw=JSON.parse(localStorage.getItem("ils-signal-intelligence-7.0.0")||"[]");
+   const samples=(Array.isArray(raw)?raw:[]).filter(x=>inPeriod(x.at,filter));
+   const vals=samples.map(x=>x.ms).filter(Number.isFinite);
+   const sorted=vals.slice().sort((a,b)=>a-b);
+   const median=sorted.length?(sorted.length%2?sorted[(sorted.length-1)/2]:(sorted[sorted.length/2-1]+sorted[sorted.length/2])/2):null;
+   const p95=sorted.length?sorted[Math.min(sorted.length-1,Math.ceil(.95*sorted.length)-1)]:null;
+   const ok=samples.filter(x=>Number.isFinite(x.ms));const diffs=[];
+   for(let i=1;i<ok.length;i++)diffs.push(Math.abs(ok[i].ms-ok[i-1].ms));
+   signal={window:"últimas 30 sondas salvas neste aparelho, filtradas pelo período do relatório",samples:samples.length,answered:vals.length,failed:samples.length-vals.length,
+    failurePct:samples.length?Math.round((samples.length-vals.length)/samples.length*1000)/10:null,
+    meanMs:vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length*10)/10:null,medianMs:median,p95Ms:p95,
+    jitterMeanMs:diffs.length?Math.round(diffs.reduce((a,b)=>a+b,0)/diffs.length*10)/10:null,
+    minMs:vals.length?Math.min(...vals):null,maxMs:vals.length?Math.max(...vals):null,
+    note:"Estatísticas de latência usam só as sondas respondidas e são recalculadas a cada sonda; sondas novas que falham não alteram média/mediana/P95/jitter, apenas a taxa de falhas. Falha de sonda HTTPS não é perda de pacotes IP."};
+  }catch(_){signal=null;}
+  return {filter:{...filter,caseLabel},cases,measures,checks,project,observatory,providerDiagnoses,pilotMetrics,measurementLinks,providerTelemetry,
+   routeSummary:routeSummary(measures),iqc,signal};
  }
  async function sha256(text){
   if(!crypto?.subtle)return null;
@@ -3363,7 +3456,7 @@ refresh();
  function fmtDate(v){const d=new Date(v);return isNaN(d)?"—":d.toLocaleString("pt-BR");}
  async function build(){
   const m=meta(),data=collect(),generatedAt=new Date().toISOString();
-  const payload={product:"ILS — Inteligência de Conectividade",version:"7.9.2",generatedAt,identification:m,data,
+  const payload={product:"ILS — Inteligência de Conectividade",version:"7.9.3",generatedAt,identification:m,data,
    limitations:[
     "Dados declarados pelo responsável não foram verificados por fonte externa, salvo onde indicado como medição ou verificação de campo.",
     "Pontos Wi-Fi mapeados são registros públicos do OpenStreetMap e podem estar desatualizados; a confirmação em campo é a evidência válida.",
@@ -3391,25 +3484,45 @@ refresh();
   const reported=data.checks.length-confirmed;
   const caseRows=data.cases.map(({case:c,analysis:a})=>[c.name,c.city+"/"+c.uf,c.type,c.current,c.users||"—",a?a.status:"—",(a?a.pending.length:0)+" pendência(s)"]);
   const caseTitle=id=>{const f=data.cases.find(({case:c})=>String(c.id)===String(id||""));return f?(f.case.name||"Caso sem título"):"sem vínculo";};
-  const measureRows=data.measures.slice(-30).reverse().map(x=>[fmtDate(x.at),x.placeLabel||x.label||"Sem rótulo",caseTitle(x.caseId),x.phase||"—",x.type==="latency"?"Latência":"Vazão",
+  const measureRows=data.measures.slice().reverse().map(x=>[fmtDate(x.at),x.placeLabel||x.label||"Sem rótulo",caseTitle(x.caseId),x.phase||"—",x.type==="latency"?"Latência":"Vazão",
    x.type==="latency"?("mediana "+(x.medianMs?.toFixed?.(1)??"—")+" ms · p95 "+(x.p95Ms?.toFixed?.(1)??"—")+" ms · perda "+(x.lossPct??"—")+"%")
     :("download "+(x.downMbps?.toFixed?.(1)??"—")+" Mbps · upload "+(x.upMbps?.toFixed?.(1)??"—")+" Mbps")]);
   const checkRows=data.checks.map(c=>["Registro OSM "+c.id,c.status==="confirmado"?"Confirmado em campo":"Problema relatado",fmtDate(c.at),c.note||""]);
   const obsRows=(data.observatory?.rows||[]).slice(0,20).map(r=>[r.event_day||r.day||"—",r.uf||"—",r.network_type||"—",r.event_count??"—",r.contributor_count??"—"]);
   box.innerHTML=`
-   <span class="eyebrow">ILS 7.9.2 · INTELIGÊNCIA DE CONECTIVIDADE</span>
+   <span class="eyebrow">ILS 7.9.3 · INTELIGÊNCIA DE CONECTIVIDADE</span>
    <h2>Relatório executivo de conectividade</h2>
    <p><strong>Organização:</strong> ${esc(m.org||"Não informada")} · <strong>Responsável:</strong> ${esc(m.owner||"Não informado")}<br>
-   <strong>Abrangência:</strong> ${esc(m.area||"Não informada")} · <strong>Período:</strong> ${esc(m.period||"Não informado")}<br>
+   <strong>Abrangência:</strong> ${esc(m.area||"Não informada")} · <strong>Período do filtro:</strong> ${esc(data.filter.periodLabel)}${m.period?" · <strong>Período declarado:</strong> "+esc(m.period):""}<br>
+   <strong>Filtro aplicado:</strong> ${esc(data.filter.caseLabel)} · ${data.measurementLinks.included} de ${data.measurementLinks.totalSaved} medição(ões) incluída(s); ${data.measurementLinks.excluded} fora do filtro.<br>
    <strong>Objetivo:</strong> ${esc(m.objective||"Não informado")}<br>
-   <strong>Gerado em:</strong> ${esc(fmtDate(generatedAt))} · <strong>Versão do ILS:</strong> 7.9.2</p>
+   <strong>Gerado em:</strong> ${esc(fmtDate(generatedAt))} · <strong>Versão do ILS:</strong> 7.9.3</p>
    <h3>Resumo</h3>
-   <p>${data.cases.length} caso(s) de conectividade registrado(s), ${data.measures.length} medição(ões) salva(s), ${data.checks.length} verificação(ões) de campo (${confirmed} confirmação(ões) e ${reported} relato(s) de problema) e ${data.observatory?.rows?.length||0} grupo(s) agregado(s) do Observatório em cache local.</p>
+   <p>No filtro aplicado: ${data.cases.length} caso(s) de conectividade, ${data.measures.length} medição(ões) (${data.measurementLinks.linked} vinculada(s), ${data.measurementLinks.unlinked} sem vínculo), ${data.checks.length} verificação(ões) de campo (${confirmed} confirmação(ões) e ${reported} relato(s) de problema) e ${data.observatory?.rows?.length||0} grupo(s) agregado(s) do Observatório em cache local (cache não filtrado por período/caso).</p>
+   <h3>Resumo do percurso</h3>
+   ${(()=>{const r=data.routeSummary;const f1=v=>v===null||v===undefined?"—":Number(v).toLocaleString("pt-BR",{maximumFractionDigits:1});
+    if(!r.count)return '<p class="empty">Nenhuma medição no filtro aplicado. Ajuste período/caso ou faça novas medições — sem dados, o relatório não conclui sobre o percurso.</p>';
+    return "<p><strong>Janela do teste:</strong> "+esc(fmtDate(r.window.from))+" a "+esc(fmtDate(r.window.to))+" · "+r.count+" medição(ões) ("+r.latencyCount+" de latência, "+r.throughputCount+" de vazão), em ordem cronológica.<br>"+
+    "<strong>Latência:</strong> melhor mediana "+f1(r.bestMedianMs)+" ms · pior mediana "+f1(r.worstMedianMs)+" ms · pior p95 "+f1(r.worstP95Ms)+" ms · maior perda "+f1(r.maxLossPct)+"%.<br>"+
+    "<strong>Interrupções (perda de 100%):</strong> "+(r.totalLossEpisodes.length?r.totalLossEpisodes.map(e=>e.count+" medição(ões) seguida(s), "+esc(fmtDate(e.from))+" a "+esc(fmtDate(e.to))).join("; "):"nenhuma registrada no filtro")+".<br>"+
+    "<strong>Vazão:</strong> "+(r.minDownMbps===null?"sem medição de vazão no filtro":"download de "+f1(r.minDownMbps)+" a "+f1(r.maxDownMbps)+" Mbps · upload de "+f1(r.minUpMbps)+" a "+f1(r.maxUpMbps)+" Mbps")+".<br>"+
+    "<strong>Estado final:</strong> "+(r.recoveredAtEnd===null?"dados insuficientes para afirmar recuperação":r.recoveredAtEnd?"última medição com resposta (recuperação ao fim do teste)":"última medição ainda sem recuperação registrada")+".</p>"+
+    "<p><strong>Conclusão:</strong> "+esc(r.conclusion)+"</p>";})()}
+   <h3>IQC-ILS e Signal Intelligence</h3>
+   ${(()=>{const h=data.iqc.history,last=data.iqc.last;const f1=v=>v===null||v===undefined?"—":Number(v).toLocaleString("pt-BR",{maximumFractionDigits:1});
+    const iqcHtml=h.length?"<p><strong>IQC-ILS no período:</strong> evolução "+h.map(x=>x.score).join(" → ")+" ("+h.length+" avaliação(ões)); último valor <strong>"+last.score+"/100</strong> em "+esc(fmtDate(last.sourceTimestamp||last.at))+
+     " · disponibilidade "+f1(last.availability)+"% · latência média "+f1(last.latency)+" ms"+(last.stability!==null&&last.stability!==undefined?" · estabilidade "+f1(last.stability):" · estabilidade não registrada nesta avaliação")+
+     (last.confidence?" · confiança "+esc(String(last.confidence).toLowerCase()):"")+".</p><p class=\"micro\">"+esc(data.iqc.method)+"</p>"
+     :'<p class="empty">Sem avaliação IQC-ILS salva no período do filtro.</p>';
+    const sg=data.signal;
+    const sigHtml=sg&&sg.samples?"<p><strong>Signal Intelligence:</strong> "+sg.samples+" sonda(s) na janela ("+esc(sg.window)+"), "+sg.answered+" resposta(s) e "+sg.failed+" falha(s) ("+f1(sg.failurePct)+"% sem resposta) · média "+f1(sg.meanMs)+" ms · mediana "+f1(sg.medianMs)+" ms · P95 "+f1(sg.p95Ms)+" ms · jitter médio "+f1(sg.jitterMeanMs)+" ms · mín./máx. "+f1(sg.minMs)+"/"+f1(sg.maxMs)+" ms.</p><p class=\"micro\">"+esc(sg.note)+"</p>"
+     :'<p class="empty">Sem sondas do Signal Intelligence salvas no período do filtro.</p>';
+    return iqcHtml+sigHtml;})()}
    <h3>Metodologia</h3>
-   <p>Casos são registros declarados pelo responsável e analisados por regras de triagem do ILS. Medições de latência usam sondas do navegador; vazão usa transferência controlada com confirmação de consumo. Pontos Wi-Fi são registros públicos do OpenStreetMap, buscados com coordenada arredondada e consentimento, e só ganham força de evidência após confirmação em campo. O Observatório exibe apenas agregados com limiar mínimo de participantes, sem dados individuais.</p>
+   <p>Casos são registros declarados pelo responsável e analisados por regras de triagem do ILS. Medições de latência usam sondas do navegador; vazão usa transferência controlada com confirmação de consumo. Pontos Wi-Fi são registros públicos do OpenStreetMap, buscados com coordenada arredondada e consentimento, e só ganham força de evidência após confirmação em campo. O Observatório exibe apenas agregados com limiar mínimo de 5 participantes, sem dados individuais.</p>
    <h3>Casos de conectividade</h3>
    ${table(["Local","Município/UF","Tipo","Condição atual","Público","Situação da triagem","Pendências"],caseRows,"Nenhum caso registrado neste aparelho.")}
-   <h3>Medições recentes</h3>
+   <h3>Medições do filtro (mais recentes primeiro)</h3>
    ${table(["Data","Local","Caso vinculado","Antes/depois","Tipo","Resultado"],measureRows,"Nenhuma medição salva neste aparelho.")}
    <h3>Verificações de campo de Wi-Fi público</h3>
    ${table(["Ponto","Resultado","Data","Observação"],checkRows,"Nenhuma verificação de campo registrada neste aparelho.")}
@@ -3417,7 +3530,8 @@ refresh();
    ${table(["Dia","UF","Rede","Eventos","Participantes"],obsRows,"Sem agregados do Observatório em cache neste aparelho.")}
    <h3>Diagnóstico do provedor (No Network Cause)</h3>
    ${(()=>{try{const all=JSON.parse(localStorage.getItem("ils-nnc-diagnoses-v1")||"{}");const entries=Object.entries(all||{});if(!entries.length)return '<p class="empty">Sem diagnóstico do No Network Cause importado neste aparelho.</p>';return entries.map(([caseId,d])=>{const g=(d&&d.diagnosis)||{};const local=data.cases.some(({case:c})=>String(c.id)===String(caseId));return "<p><strong>Caso de origem "+esc(caseId)+"</strong>"+(local?"":" (sem caso local correspondente neste aparelho)")+": causa provável — "+esc(g.probable_cause||"não informada")+"; confiança "+esc({low:"baixa",medium:"média",high:"alta"}[g.confidence]||"não informada")+" (não é probabilidade); ação recomendada — "+esc(g.recommended_action||"não informada")+".</p>"}).join("")}catch{return '<p class="empty">Sem diagnóstico do No Network Cause importado neste aparelho.</p>'}})()}
-   <h3>Resultado do piloto (linha de base → resultado)</h3>
+   <h3>Resultado do piloto (linha de base → resultado) — indicadores globais do aparelho</h3>
+   <p class="micro">Os indicadores do piloto abaixo são globais (todos os casos reais salvos neste aparelho) e não seguem o filtro de período/caso deste relatório. Caso fictício/demonstração continua fora das métricas.</p>
    ${(()=>{const pm=data.pilotMetrics;if(!pm)return '<p class="empty">Indicadores do piloto indisponíveis nesta geração.</p>';
     const pct=pm.completeEvidencePct===null?"ainda sem dados":pm.completeEvidencePct.toLocaleString("pt-BR")+"% ("+pm.completeEvidenceCases+" de "+pm.closedCases+" fechado(s))";
     const diag=pm.diagnosisTimeMedianHours===null?"ainda sem dados":(window.ILSValue?window.ILSValue.fmtHours(pm.diagnosisTimeMedianHours):pm.diagnosisTimeMedianHours+" h")+" (mediana de "+pm.diagnosisTimeCount+" caso(s))";
@@ -3441,9 +3555,9 @@ refresh();
      "<br><span class=\"micro\">Telemetria importada do provedor — não é medição do ILS.</span></p>";}).join("");})()}
    <h3>Limitações</h3>
    <ul>${lastPackage.limitations.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
-   <h3>Integridade</h3>
+   <div class="rep-integrity"><h3>Integridade</h3>
    <p>Exporte o pacote JSON e confira o código abaixo recalculando o SHA-256 do conteúdo sem o bloco de integridade. Divergência indica alteração posterior à geração.</p>
-   <div class="rep-hash">SHA-256: ${esc(hash||"indisponível neste navegador")}</div>`;
+   <div class="rep-hash">SHA-256: ${esc(hash||"indisponível neste navegador")}</div></div>`;
   return box;
  }
  document.getElementById("repGenerate")?.addEventListener("click",render);
@@ -3453,9 +3567,18 @@ refresh();
  });
  document.getElementById("repExport")?.addEventListener("click",async()=>{
   if(!lastPackage)await render();
-  downloadFile("ils-relatorio-executivo-7.9.2.json",JSON.stringify(lastPackage,null,2),"application/json");
+  downloadFile("ils-relatorio-executivo-7.9.3.json",JSON.stringify(lastPackage,null,2),"application/json");
  });
- loadMeta();
+ function fillCaseFilter(){
+  const sel=document.getElementById("repFilterCase");if(!sel)return;
+  const current=sel.value||"todos";
+  const cases=typeof readCases==="function"?readCases():[];
+  sel.innerHTML='<option value="todos">Todos os casos e sem vínculo</option><option value="sem-vinculo">Somente sem vínculo com caso</option>'+
+   cases.map(c=>'<option value="'+esc(String(c.id))+'">Caso: '+esc(c.name||"Caso sem título")+'</option>').join("");
+  sel.value=[...sel.options].some(o=>o.value===current)?current:"todos";
+ }
+ document.addEventListener("click",e=>{if(e.target.closest("[data-view='report']"))setTimeout(fillCaseFilter,50);});
+ loadMeta();fillCaseFilter();
 })();
 </script>
 
@@ -3583,7 +3706,7 @@ function buildPackage(c){
  const diag=diagnoses()[c.id];
  const pkg={schema:"ils-nnc-evidence",schema_version:"1.0",
   package_id:(crypto&&crypto.randomUUID)?crypto.randomUUID():"pkg-"+Date.now(),
-  created_at:new Date().toISOString(),origin:{system:"ils",version:"7.9.2"},
+  created_at:new Date().toISOString(),origin:{system:"ils",version:"7.9.3"},
   case:{case_id:String(c.id),title:String(c.name||"Caso sem título").slice(0,200),organization:"",status:c.pilotStatus==="fechado"?"closed":"open",opened_at:c.createdAt||new Date().toISOString(),location},
   measurements,field_checks,
   diagnosis:diag?diag.diagnosis:null,

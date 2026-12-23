@@ -1,4 +1,4 @@
-const CACHE_NAME = "ils-v7.9.2-20261222";
+const CACHE_NAME = "ils-v7.9.3-20261223";
 const CORE = ["./", "./index.html", "./manifest.webmanifest", "./favicon-64.png", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 self.addEventListener("message",event=>{if(event.data&&event.data.type==="SKIP_WAITING")self.skipWaiting();});
 self.addEventListener("install", event => event.waitUntil((async () => {
